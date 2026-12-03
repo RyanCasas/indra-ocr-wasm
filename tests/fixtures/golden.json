@@ -4,9 +4,9 @@
     "numpy": "2.2.5",
     "opencv": "4.11.0",
     "onnxruntime": "1.31.0",
-    "indra": "1.1.2"
+    "indra": "1.2.0"
   },
-  "upstream": "0e96b93c6810f17cf8352acbb4487cc9e45b66d5",
+  "upstream": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
   "suites": [
     {
       "name": "auto",
@@ -27,7 +27,8 @@
                     140.1
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9985
+                  "conf": 0.998,
+                  "words": null
                 },
                 {
                   "box": [
@@ -37,7 +38,8 @@
                     240.5
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9872
+                  "conf": 0.9848,
+                  "words": null
                 },
                 {
                   "box": [
@@ -47,7 +49,8 @@
                     341.2
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9966
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -57,7 +60,8 @@
                     435.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9836
+                  "conf": 0.9822,
+                  "words": null
                 },
                 {
                   "box": [
@@ -66,11 +70,12 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.947
+                  "text": "Unicode: café, España, über, Eλληνικά.",
+                  "conf": 0.9523,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -122,13 +127,13 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá."
+                  "text": "Unicode: café, España, über, Eλληνικά."
                 }
               ],
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικά."
             }
           ]
         },
@@ -147,7 +152,8 @@
                     155.6
                   ],
                   "text": "中文识别测试，浏览器本地运行。",
-                  "conf": 0.9991
+                  "conf": 0.9999,
+                  "words": null
                 },
                 {
                   "box": [
@@ -157,7 +163,8 @@
                     262.8
                   ],
                   "text": "所有文档都保留在您的设备上。",
-                  "conf": 0.9995
+                  "conf": 0.9999,
+                  "words": null
                 },
                 {
                   "box": [
@@ -167,7 +174,8 @@
                     375.0
                   ],
                   "text": "价格 123.45 元，总计 2026。",
-                  "conf": 0.9905
+                  "conf": 0.9801,
+                  "words": null
                 }
               ],
               "markdown": "中文识别测试，浏览器本地运行。\n\n所有文档都保留在您的设备上。\n\n价格 123.45 元，总计 2026。",
@@ -227,7 +235,8 @@
                     155.5
                   ],
                   "text": "مرحبا بالعالم",
-                  "conf": 0.9808
+                  "conf": 0.9989,
+                  "words": null
                 },
                 {
                   "box": [
@@ -237,7 +246,8 @@
                     305.3
                   ],
                   "text": "جميع المستندات تبقى على جهازك",
-                  "conf": 0.9834
+                  "conf": 0.9938,
+                  "words": null
                 },
                 {
                   "box": [
@@ -247,15 +257,16 @@
                     453.1
                   ],
                   "text": "قراءة النصوص باللغة العربية",
-                  "conf": 0.9702
+                  "conf": 0.9818,
+                  "words": null
                 }
               ],
-              "markdown": "مرحبا بالعالم\n\nجميع المستندات تبقى على جهازك\n\nقراءة النصوص باللغة العربية",
+              "markdown": "## مرحبا بالعالم\n\nجميع المستندات تبقى على جهازك\n\nقراءة النصوص باللغة العربية",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
                 {
-                  "label": "Text",
+                  "label": "Section-Header",
                   "bbox": [
                     94.1,
                     108.5,
@@ -307,7 +318,8 @@
                     131.6
                   ],
                   "text": "नमस्ते दुनिया",
-                  "conf": 0.9811
+                  "conf": 0.9866,
+                  "words": null
                 },
                 {
                   "box": [
@@ -317,7 +329,8 @@
                     274.3
                   ],
                   "text": "सभी दस्तावेज आपके उपकरण पर रहते हैं",
-                  "conf": 0.9634
+                  "conf": 0.9797,
+                  "words": null
                 },
                 {
                   "box": [
@@ -327,7 +340,8 @@
                     424.5
                   ],
                   "text": "ब्राउज़र में पाठ पहचान परीक्षण",
-                  "conf": 0.9763
+                  "conf": 0.9593,
+                  "words": null
                 }
               ],
               "markdown": "## नमस्ते दुनिया\n\nसभी दस्तावेज आपके उपकरण पर रहते हैं\n\nब्राउज़र में पाठ पहचान परीक्षण",
@@ -387,7 +401,8 @@
                     142.4
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9955
+                  "conf": 0.9943,
+                  "words": null
                 },
                 {
                   "box": [
@@ -397,7 +412,8 @@
                     242.1
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.995
+                  "conf": 0.9916,
+                  "words": null
                 },
                 {
                   "box": [
@@ -407,7 +423,8 @@
                     343.0
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9765
+                  "conf": 0.9654,
+                  "words": null
                 },
                 {
                   "box": [
@@ -417,7 +434,8 @@
                     438.8
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9977
+                  "conf": 0.9941,
+                  "words": null
                 },
                 {
                   "box": [
@@ -427,7 +445,8 @@
                     543.2
                   ],
                   "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.9507
+                  "conf": 0.9239,
+                  "words": null
                 }
               ],
               "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
@@ -507,7 +526,8 @@
                     274.8
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.998
+                  "conf": 0.9783,
+                  "words": null
                 },
                 {
                   "box": [
@@ -517,7 +537,8 @@
                     373.4
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9971
+                  "conf": 0.9961,
+                  "words": null
                 },
                 {
                   "box": [
@@ -527,7 +548,8 @@
                     470.5
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9919
+                  "conf": 0.9967,
+                  "words": null
                 },
                 {
                   "box": [
@@ -537,7 +559,8 @@
                     563.0
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9947
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -546,11 +569,12 @@
                     801.9,
                     666.7
                   ],
-                  "text": "Unicode: café, España, über, Eλληνκá.",
-                  "conf": 0.9591
+                  "text": "Unicode: café, España, über, Eλληvικά.",
+                  "conf": 0.9486,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνκá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληvικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -602,13 +626,13 @@
                     801.9,
                     666.7
                   ],
-                  "text": "Unicode: café, España, über, Eλληνκá."
+                  "text": "Unicode: café, España, über, Eλληvικά."
                 }
               ],
               "rotation": 0,
               "skew": -12.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνκá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληvικά."
             }
           ]
         },
@@ -627,7 +651,8 @@
                     140.1
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9985
+                  "conf": 0.998,
+                  "words": null
                 },
                 {
                   "box": [
@@ -637,7 +662,8 @@
                     240.5
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9872
+                  "conf": 0.9848,
+                  "words": null
                 },
                 {
                   "box": [
@@ -647,7 +673,8 @@
                     341.2
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9966
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -657,7 +684,8 @@
                     435.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9836
+                  "conf": 0.9822,
+                  "words": null
                 },
                 {
                   "box": [
@@ -666,11 +694,12 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.947
+                  "text": "Unicode: café, España, über, Eλληνικά.",
+                  "conf": 0.9523,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -722,13 +751,13 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá."
+                  "text": "Unicode: café, España, über, Eλληνικά."
                 }
               ],
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικά."
             },
             {
               "page": 1,
@@ -753,7 +782,8 @@
                     140.1
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9985
+                  "conf": 0.998,
+                  "words": null
                 },
                 {
                   "box": [
@@ -763,7 +793,8 @@
                     240.5
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9872
+                  "conf": 0.9848,
+                  "words": null
                 },
                 {
                   "box": [
@@ -773,7 +804,8 @@
                     341.2
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9966
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -783,7 +815,8 @@
                     435.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9836
+                  "conf": 0.9822,
+                  "words": null
                 },
                 {
                   "box": [
@@ -792,11 +825,12 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.947
+                  "text": "Unicode: café, España, über, Eλληνικά.",
+                  "conf": 0.9523,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -848,13 +882,13 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá."
+                  "text": "Unicode: café, España, über, Eλληνικά."
                 }
               ],
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικά."
             }
           ]
         },
@@ -873,7 +907,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -883,7 +918,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -893,7 +929,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -903,7 +940,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -913,7 +951,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -987,7 +1026,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -997,7 +1037,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1007,7 +1048,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1017,7 +1059,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1027,7 +1070,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -1107,7 +1151,8 @@
                     181.8
                   ],
                   "text": "Digital heading with scanned content",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1117,7 +1162,8 @@
                     1014.3
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9989
+                  "conf": 0.9983,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1127,7 +1173,8 @@
                     1120.8
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9765
+                  "conf": 0.996,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1137,7 +1184,8 @@
                     1226.3
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9872
+                  "conf": 0.9855,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1147,7 +1195,8 @@
                     1326.5
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9983
+                  "conf": 0.9683,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1157,7 +1206,8 @@
                     1437.7
                   ],
                   "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.9724
+                  "conf": 0.9561,
+                  "words": null
                 }
               ],
               "markdown": "## Digital heading with scanned content\n\nIndra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
@@ -1247,7 +1297,8 @@
                     184.1
                   ],
                   "text": "Quarterly report",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1257,7 +1308,8 @@
                     421.6
                   ],
                   "text": "Product",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1267,7 +1319,8 @@
                     421.5
                   ],
                   "text": "Units",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1277,7 +1330,8 @@
                     421.3
                   ],
                   "text": "Total",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1287,7 +1341,8 @@
                     540.3
                   ],
                   "text": "Paper",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1297,7 +1352,8 @@
                     533.2
                   ],
                   "text": "12",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1307,7 +1363,8 @@
                     533.4
                   ],
                   "text": "120.00",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1317,7 +1374,8 @@
                     645.0
                   ],
                   "text": "Ink",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1327,7 +1385,8 @@
                     644.2
                   ],
                   "text": "3",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1337,7 +1396,8 @@
                     643.9
                   ],
                   "text": "45.00",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1347,7 +1407,8 @@
                     756.6
                   ],
                   "text": "Sum",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1357,7 +1418,8 @@
                     757.1
                   ],
                   "text": "15",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1367,7 +1429,8 @@
                     756.3
                   ],
                   "text": "165.00",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Quarterly report\n\n<table>\n<tr><th>Product</th><th>Units</th><th>Total</th></tr>\n<tr><td>Paper</td><td>12</td><td>120.00</td></tr>\n<tr><td>Ink</td><td>3</td><td>45.00</td></tr>\n<tr><td>Sum</td><td>15</td><td>165.00</td></tr>\n</table>",
@@ -1417,7 +1480,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1427,7 +1491,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1437,7 +1502,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1447,7 +1513,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1457,7 +1524,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -1531,7 +1599,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1541,7 +1610,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1551,7 +1621,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1561,7 +1632,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1571,7 +1643,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -1651,7 +1724,8 @@
                     92.5
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1661,7 +1735,8 @@
                     257.2
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1671,7 +1746,8 @@
                     367.6
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1681,7 +1757,8 @@
                     479.2
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1691,7 +1768,8 @@
                     590.2
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -1765,7 +1843,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1775,7 +1854,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1785,7 +1865,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1795,7 +1876,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1805,7 +1887,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -1885,7 +1968,8 @@
                     308.8
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.979
+                  "conf": 0.9936,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1895,7 +1979,8 @@
                     528.2
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9825
+                  "conf": 0.9801,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1905,7 +1990,8 @@
                     750.7
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9848
+                  "conf": 0.9896,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1915,7 +2001,8 @@
                     955.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9989
+                  "conf": 0.982,
+                  "words": null
                 },
                 {
                   "box": [
@@ -1925,7 +2012,8 @@
                     1188.9
                   ],
                   "text": "Unicode: cafe, Espana, uber, EAAnvixd.",
-                  "conf": 0.8992
+                  "conf": 0.934,
+                  "words": null
                 }
               ],
               "markdown": "## Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: cafe, Espana, uber, EAAnvixd.",
@@ -2007,7 +2095,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2017,7 +2106,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2027,7 +2117,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2037,7 +2128,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2047,7 +2139,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -2121,7 +2214,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2131,7 +2225,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2141,7 +2236,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2151,7 +2247,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2161,7 +2258,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -2243,7 +2341,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2253,7 +2352,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2263,7 +2363,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2273,7 +2374,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2283,7 +2385,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -2352,8 +2455,8 @@
       "nativeModelCalls": {
         "orient": 10,
         "det": 21,
-        "script": 42,
-        "rec": 14,
+        "script": 51,
+        "rec": 45,
         "order": 20,
         "rec_cjk": 1,
         "rec_rtl": 2,
@@ -2381,7 +2484,8 @@
                     140.1
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9985
+                  "conf": 0.998,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2391,7 +2495,8 @@
                     240.5
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9872
+                  "conf": 0.9848,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2401,7 +2506,8 @@
                     341.2
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9966
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2411,7 +2517,8 @@
                     435.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9836
+                  "conf": 0.9822,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2420,11 +2527,12 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.947
+                  "text": "Unicode: café, España, über, Eλληνικά.",
+                  "conf": 0.9523,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -2476,13 +2584,13 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá."
+                  "text": "Unicode: café, España, über, Eλληνικά."
                 }
               ],
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικά."
             }
           ]
         },
@@ -2501,7 +2609,8 @@
                     140.1
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9985
+                  "conf": 0.998,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2511,7 +2620,8 @@
                     240.5
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9872
+                  "conf": 0.9848,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2521,7 +2631,8 @@
                     341.2
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9966
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2531,7 +2642,8 @@
                     435.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9836
+                  "conf": 0.9822,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2540,11 +2652,12 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.947
+                  "text": "Unicode: café, España, über, Eλληνικά.",
+                  "conf": 0.9523,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -2596,13 +2709,13 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá."
+                  "text": "Unicode: café, España, über, Eλληνικά."
                 }
               ],
               "rotation": 90,
               "skew": 0.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικά."
             }
           ]
         },
@@ -2621,7 +2734,8 @@
                     162.0
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9864
+                  "conf": 0.9925,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2631,7 +2745,8 @@
                     262.0
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9844
+                  "conf": 0.9772,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2641,7 +2756,8 @@
                     362.4
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9809
+                  "conf": 0.9727,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2651,7 +2767,8 @@
                     456.8
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9968
+                  "conf": 0.9963,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2661,7 +2778,8 @@
                     562.1
                   ],
                   "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.9653
+                  "conf": 0.9497,
+                  "words": null
                 }
               ],
               "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
@@ -2741,7 +2859,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 0.974
+                  "conf": 0.9832,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2751,7 +2870,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 0.9994
+                  "conf": 0.9993,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2761,7 +2881,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 0.9803
+                  "conf": 0.985,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2770,8 +2891,9 @@
                     799.8,
                     595.6
                   ],
-                  "text": "Greek: Еλληνιкά. Cyrillic: Привет мир.",
-                  "conf": 0.9287
+                  "text": "Greek: Eλληνιкά. Cyrillic: Привет мир.",
+                  "conf": 0.9312,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2781,10 +2903,11 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 0.9858
+                  "conf": 0.9993,
+                  "words": null
                 }
               ],
-              "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Еλληνιкά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
+              "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Eλληνιкά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
               "source": "ocr",
               "note": "mode=ocr; order=model",
               "blocks": [
@@ -2826,7 +2949,7 @@
                     799.8,
                     595.6
                   ],
-                  "text": "Greek: Еλληνιкά. Cyrillic: Привет мир."
+                  "text": "Greek: Eλληνιкά. Cyrillic: Привет мир."
                 },
                 {
                   "label": "Text",
@@ -2842,7 +2965,7 @@
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Browser document page 1\nThe original PDF text layer is preserved.\nEspañol: acción, información, número 123.\nGreek: Еλληνιкά. Cyrillic: Привет мир.\nA final paragraph for reading order."
+              "text": "Browser document page 1\nThe original PDF text layer is preserved.\nEspañol: acción, información, número 123.\nGreek: Eλληνιкά. Cyrillic: Привет мир.\nA final paragraph for reading order."
             },
             {
               "page": 1,
@@ -2855,7 +2978,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 0.9895
+                  "conf": 0.9923,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2865,7 +2989,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 0.9994
+                  "conf": 0.9993,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2875,7 +3000,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 0.9803
+                  "conf": 0.985,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2884,8 +3010,9 @@
                     799.8,
                     595.6
                   ],
-                  "text": "Greek: Еλληνιкά. Cyrillic: Привет мир.",
-                  "conf": 0.9287
+                  "text": "Greek: Eλληνιкά. Cyrillic: Привет мир.",
+                  "conf": 0.9312,
+                  "words": null
                 },
                 {
                   "box": [
@@ -2895,10 +3022,11 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 0.9859
+                  "conf": 0.9993,
+                  "words": null
                 }
               ],
-              "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Еλληνιкά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
+              "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Eλληνιкά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
               "source": "ocr",
               "note": "mode=ocr; order=model",
               "blocks": [
@@ -2940,7 +3068,7 @@
                     799.8,
                     595.6
                   ],
-                  "text": "Greek: Еλληνιкά. Cyrillic: Привет мир."
+                  "text": "Greek: Eλληνιкά. Cyrillic: Привет мир."
                 },
                 {
                   "label": "Text",
@@ -2956,7 +3084,7 @@
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Browser document page 2\nThe original PDF text layer is preserved.\nEspañol: acción, información, número 123.\nGreek: Еλληνιкά. Cyrillic: Привет мир.\nA final paragraph for reading order."
+              "text": "Browser document page 2\nThe original PDF text layer is preserved.\nEspañol: acción, información, número 123.\nGreek: Eλληνιкά. Cyrillic: Привет мир.\nA final paragraph for reading order."
             }
           ]
         }
@@ -2993,7 +3121,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3003,7 +3132,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3013,7 +3143,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3023,7 +3154,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3033,7 +3165,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -3107,7 +3240,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3117,7 +3251,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3127,7 +3262,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3137,7 +3273,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3147,7 +3284,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -3227,7 +3365,8 @@
                     184.1
                   ],
                   "text": "Quarterly report",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3237,7 +3376,8 @@
                     421.6
                   ],
                   "text": "Product",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3247,7 +3387,8 @@
                     421.5
                   ],
                   "text": "Units",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3257,7 +3398,8 @@
                     421.3
                   ],
                   "text": "Total",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3267,7 +3409,8 @@
                     540.3
                   ],
                   "text": "Paper",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3277,7 +3420,8 @@
                     533.2
                   ],
                   "text": "12",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3287,7 +3431,8 @@
                     533.4
                   ],
                   "text": "120.00",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3297,7 +3442,8 @@
                     645.0
                   ],
                   "text": "Ink",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3307,7 +3453,8 @@
                     644.2
                   ],
                   "text": "3",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3317,7 +3464,8 @@
                     643.9
                   ],
                   "text": "45.00",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3327,7 +3475,8 @@
                     756.6
                   ],
                   "text": "Sum",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3337,7 +3486,8 @@
                     757.1
                   ],
                   "text": "15",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3347,7 +3497,8 @@
                     756.3
                   ],
                   "text": "165.00",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Quarterly report\n\n<table>\n<tr><th>Product</th><th>Units</th><th>Total</th></tr>\n<tr><td>Paper</td><td>12</td><td>120.00</td></tr>\n<tr><td>Ink</td><td>3</td><td>45.00</td></tr>\n<tr><td>Sum</td><td>15</td><td>165.00</td></tr>\n</table>",
@@ -3409,7 +3560,8 @@
                     140.1
                   ],
                   "text": "Indra WebAssembly OCR",
-                  "conf": 0.9985
+                  "conf": 0.998,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3419,7 +3571,8 @@
                     240.5
                   ],
                   "text": "All documents stay in your browser.",
-                  "conf": 0.9872
+                  "conf": 0.9848,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3429,7 +3582,8 @@
                     341.2
                   ],
                   "text": "The quick brown fox jumps over the lazy dog.",
-                  "conf": 0.9966
+                  "conf": 0.9972,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3439,7 +3593,8 @@
                     435.4
                   ],
                   "text": "Invoice 2026: total 123.45 EUR",
-                  "conf": 0.9836
+                  "conf": 0.9822,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3448,11 +3603,12 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá.",
-                  "conf": 0.947
+                  "text": "Unicode: café, España, über, Eλληνικά.",
+                  "conf": 0.9523,
+                  "words": null
                 }
               ],
-              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικá.",
+              "markdown": "Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, Eλληνικά.",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -3504,13 +3660,13 @@
                     795.5,
                     540.8
                   ],
-                  "text": "Unicode: café, España, über, Eλληνικá."
+                  "text": "Unicode: café, España, über, Eλληνικά."
                 }
               ],
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικá."
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, Eλληνικά."
             }
           ]
         },
@@ -3528,8 +3684,9 @@
                     470.0,
                     158.7
                   ],
-                  "text": "x + 1$",
-                  "conf": 0.9321
+                  "text": "x + 1",
+                  "conf": 0.9885,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3538,8 +3695,9 @@
                     228.1,
                     179.2
                   ],
-                  "text": "f(x) =$",
-                  "conf": 0.9803
+                  "text": "f(x) =",
+                  "conf": 0.9904,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3548,8 +3706,9 @@
                     816.3,
                     178.5
                   ],
-                  "text": "+\\alpha+\\beta=0$",
-                  "conf": 0.9515
+                  "text": "- + a + β = 0",
+                  "conf": 0.8018,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3558,8 +3717,9 @@
                     391.6,
                     214.9
                   ],
-                  "text": "$\\mathbf { X }$",
-                  "conf": 1.0
+                  "text": "X",
+                  "conf": 0.999,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3569,7 +3729,8 @@
                     372.7
                   ],
                   "text": "x + 1",
-                  "conf": 0.9307
+                  "conf": 0.9523,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3579,7 +3740,8 @@
                     395.7
                   ],
                   "text": "+",
-                  "conf": 0.9858
+                  "conf": 0.9902,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3588,8 +3750,9 @@
                     228.0,
                     398.8
                   ],
-                  "text": "f(x) =",
-                  "conf": 0.8973
+                  "text": "f(x) =$",
+                  "conf": 0.9271,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3598,8 +3761,9 @@
                     816.1,
                     397.8
                   ],
-                  "text": "+\\alpha+\\beta=0$",
-                  "conf": 0.9345
+                  "text": "- + a + β = 0",
+                  "conf": 0.8018,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3609,7 +3773,8 @@
                     436.1
                   ],
                   "text": "X",
-                  "conf": 0.7456
+                  "conf": 0.7978,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3619,7 +3784,8 @@
                     591.7
                   ],
                   "text": "x + 1",
-                  "conf": 0.9304
+                  "conf": 0.9139,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3628,8 +3794,9 @@
                     228.1,
                     618.7
                   ],
-                  "text": "f(x) =$",
-                  "conf": 0.9615
+                  "text": "f(x) =",
+                  "conf": 0.9687,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3638,8 +3805,9 @@
                     816.1,
                     617.1
                   ],
-                  "text": "++B=0",
-                  "conf": 0.7807
+                  "text": "$+ \\alpha + \\beta = 0$",
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3649,10 +3817,11 @@
                     654.0
                   ],
                   "text": "X",
-                  "conf": 0.8938
+                  "conf": 0.8968,
+                  "words": null
                 }
               ],
-              "markdown": "<table>\n<tr><th></th><th colspan=\"2\">x + 1$</th><th></th></tr>\n<tr><td>f(x) =$</td><td></td><td></td><td>+\\alpha+\\beta=0$</td></tr>\n<tr><td></td><td>$\\mathbf { X }$</td><td></td><td></td></tr>\n<tr><td>f(x) =</td><td colspan=\"2\">+ x + 1</td><td>+\\alpha+\\beta=0$</td></tr>\n<tr><td></td><td>X</td><td></td><td></td></tr>\n<tr><td></td><td colspan=\"2\">x + 1</td><td></td></tr>\n<tr><td>f(x) =$</td><td></td><td></td><td>+ +B=0</td></tr>\n<tr><td></td><td>X</td><td></td><td></td></tr>\n</table>",
+              "markdown": "<table>\n<tr><th>f(x) =</th><th>x + 1 X</th><th>- + a + β = 0</th></tr>\n<tr><td>f(x) =$</td><td>x + 1 + X</td><td>- + a + β = 0</td></tr>\n</table>\n\nx + 1 f(x) = $+ \\alpha + \\beta = 0$ X",
               "source": "ocr",
               "note": "order=model",
               "blocks": [
@@ -3662,15 +3831,25 @@
                     94.6,
                     106.0,
                     816.3,
+                    436.1
+                  ],
+                  "text": "x + 1\nf(x) =\n- + a + β = 0\nX\nx + 1\n+\nf(x) =$\n- + a + β = 0\nX"
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    94.6,
+                    547.2,
+                    816.1,
                     654.0
                   ],
-                  "text": "x + 1$\nf(x) =$\n+\\alpha+\\beta=0$\n$\\mathbf { X }$\nx + 1\n+\nf(x) =\n+\\alpha+\\beta=0$\nX\nx + 1\nf(x) =$\n++B=0\nX"
+                  "text": "x + 1\nf(x) =\n$+ \\alpha + \\beta = 0$\nX"
                 }
               ],
               "rotation": 0,
               "skew": 0.0,
               "vertical": false,
-              "text": "x + 1$\nf(x) =$\n+\\alpha+\\beta=0$\n$\\mathbf { X }$\nx + 1\n+\nf(x) =\n+\\alpha+\\beta=0$\nX\nx + 1\nf(x) =$\n++B=0\nX"
+              "text": "x + 1\nf(x) =\n- + a + β = 0\nX\nx + 1\n+\nf(x) =$\n- + a + β = 0\nX\nx + 1\nf(x) =\n$+ \\alpha + \\beta = 0$\nX"
             }
           ]
         },
@@ -3689,7 +3868,8 @@
                     210.3
                   ],
                   "text": "Browser document page 1",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3699,7 +3879,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3709,7 +3890,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3719,7 +3901,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3729,7 +3912,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 1\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -3803,7 +3987,8 @@
                     210.5
                   ],
                   "text": "Browser document page 2",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3813,7 +3998,8 @@
                     374.0
                   ],
                   "text": "The original PDF text layer is preserved.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3823,7 +4009,8 @@
                     484.5
                   ],
                   "text": "Español: acción, información, número 123.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3833,7 +4020,8 @@
                     595.6
                   ],
                   "text": "Greek: Ελληνικά. Cyrillic: Привет мир.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 },
                 {
                   "box": [
@@ -3843,7 +4031,8 @@
                     706.7
                   ],
                   "text": "A final paragraph for reading order.",
-                  "conf": 1.0
+                  "conf": 1.0,
+                  "words": null
                 }
               ],
               "markdown": "## Browser document page 2\n\nThe original PDF text layer is preserved.\n\nEspañol: acción, información, número 123.\n\nGreek: Ελληνικά. Cyrillic: Привет мир.\n\nA final paragraph for reading order.",
@@ -3912,13 +4101,13 @@
       "nativeModelCalls": {
         "orient": 2,
         "det": 4,
-        "script": 8,
-        "rec": 4,
-        "math_cls": 8,
-        "order": 4,
-        "math_enc": 2,
-        "math_init": 2,
-        "math_step": 24
+        "script": 10,
+        "rec": 10,
+        "math_cls": 12,
+        "order": 5,
+        "math_enc": 1,
+        "math_init": 1,
+        "math_step": 14
       }
     }
   ]

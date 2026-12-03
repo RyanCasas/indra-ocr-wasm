@@ -10,7 +10,7 @@ from indra_ocr.textlayer import _device_affine, extract_runs, invisible_text_fra
 
 def test_password_pdf_opens_and_rejects_wrong_password():
     class OCR:
-        def __call__(self, gray, turn=True):
+        def __call__(self, gray, turn=True, rotation=None):
             assert gray.ndim == 2 and gray.max() == 255
             return Page([])
     converter = Converter(OCR(), mode="ocr", dpi=40)

@@ -122,7 +122,8 @@ for name in ["digital.pdf","rotated.pdf","cropped.pdf","invisible.pdf"]:
     with pdfium.PdfDocument(OUT/name) as doc:
         page=doc[0]; runs,stats=extract_runs(page)
         pdf_golden[name]={"size":page.get_size(),"affine":_device_affine(page).tolist(),
-            "runs":[asdict(r) for r in runs],"stats":stats,"invisible":invisible_text_frac(page)}
+            "runs":[{k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in asdict(r).items()} for r in runs],
+            "stats":stats,"invisible":invisible_text_frac(page)}
 (OUT/"pdfium.json").write_text(json.dumps(pdf_golden,ensure_ascii=False,indent=2))
 
 suites=[]
@@ -132,7 +133,7 @@ for name,options,files in [
     ("text",{"mode":"text","pdfOrder":False,"imageOcr":False,"furniture":True},["digital.pdf","table.pdf"]),
     ("math",{"math":True},["scan.png","formula.png","digital.pdf"]),
 ]:
-    native_options={ {"imageOcr":"image_ocr"}.get(k,k):v for k,v in options.items() if k != "pdfOrder" }
+    native_options={"math": False, **{{"imageOcr":"image_ocr"}.get(k,k):v for k,v in options.items() if k != "pdfOrder"}}
     conv=indra_ocr.load(path=ROOT/"public/models",threads=1,**native_options)
     calls={}
     class Traced:
@@ -141,6 +142,8 @@ for name,options,files in [
             calls[self.name]=calls.get(self.name,0)+1
             return self.session.run(*a,**k)
         def get_inputs(self):return self.session.get_inputs()
+        def get_outputs(self):return self.session.get_outputs()
+        def get_modelmeta(self):return self.session.get_modelmeta()
     for attr in ['det','rec','order','orient','script']:
         sess=getattr(conv.ocr,attr,None)
         if sess is not None:setattr(conv.ocr,attr,Traced(sess,attr))
@@ -153,6 +156,8 @@ for name,options,files in [
         conv.ocr.groups[group] = (traced, vocab)
         if id(session) in conv.ocr.lms:
             conv.ocr.lms[id(traced)] = conv.ocr.lms.pop(id(session))
+        if id(session) in getattr(conv.ocr, 'xscale', {}):
+            conv.ocr.xscale[id(traced)] = conv.ocr.xscale.pop(id(session))
     if conv.ocr.math is not None:
         for attr in ['cls','enc','init','step']:
             setattr(conv.ocr.math,attr,Traced(getattr(conv.ocr.math,attr),'math_'+attr))

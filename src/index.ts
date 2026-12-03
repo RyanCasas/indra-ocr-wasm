@@ -15,14 +15,17 @@ export interface IndraOptions {
   furniture?: boolean;
   /** Enable math recognition (default: false). Backend selection also applies to math. */
   math?: boolean;
+  /** Include per-word bounding boxes on each line (default: false). */
+  words?: boolean;
   /** Maximum total tensor bytes per ONNX response (default: 64 MiB). */
   responseBytes?: number;
   inferenceTimeoutMs?: number;
   onProgress?: (message: string) => void;
   onLog?: (message: string, stream: 'stdout' | 'stderr') => void;
 }
-export interface ConvertOptions { maxPages?: number; password?: string }
-export interface Line { box: number[]; text: string; conf: number }
+export interface ConvertOptions { maxPages?: number; password?: string; rotation?: number | Record<number, number> }
+export interface Word { box: number[]; text: string }
+export interface Line { box: number[]; text: string; conf: number; words?: Word[] | null }
 export interface Block { label: string; bbox: number[]; text: string }
 export interface Page {
   page: number;
@@ -96,6 +99,7 @@ export class Indra {
       : input instanceof Uint8Array ? input.slice().buffer : input.slice(0);
     return this.request('convert', { bytes, options: {
       max_pages: options.maxPages ?? 0, password: options.password ?? null,
+      ...(options.rotation !== undefined ? { rotation: options.rotation } : {}),
     } }, [bytes]);
   }
 
