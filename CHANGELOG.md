@@ -2,7 +2,47 @@
 
 Versions track `@ryancasas/indra-ocr-wasm`, independently of Indra OCR. Dates use UTC.
 
-## Unreleased
+## [1.1.0] - 2026-12-03
+
+### Added
+
+- Expose optional `words` on `IndraOptions` (`Line.words`) and `rotation` on
+  `ConvertOptions` in the TypeScript API and browser worker.
+- Forward ONNX input tensor shapes (`inputMetadata`) and `metadata_props`
+  (`get_modelmeta().custom_metadata_map`) from the inference worker to Python.
+- Expose PDFium form-object and font/loose-charbox helpers (`FPDF_PAGEOBJ_FORM`,
+  `FS_RECTF`, `FPDFText_GetFontInfo`, `FPDFText_GetLooseCharBox`) in the browser
+  PDFium adapter.
+
+### Changed
+
+- Upgrade unmodified vendored Indra source and tests to `v1.2.0`
+  (`0bd59f72b31e2e4dbeded4b59fac80cc7eca3250`) and SHA-256-pinned `v1.2.0`
+  Hugging Face models (`a04fa100e778192aa54d040a983983c6d3ee4ce5`). Regenerate
+  runtime and model assets together when upgrading.
+- Adapt asynchronous browser inference for Indra 1.2.0: split-KV math decoding
+  (`math_dec_step_kv.onnx`), learned math read/accept gates and inline span
+  taggers, learned table structure models (`tsr_rel.onnx`, `tsr_split.onnx`,
+  `tsr_refine.onnx`) and false-table verifier, handwriting routing (`hw.onnx`,
+  `rec_hw.onnx`), line thumbnails for reading order, tiled detection, rotated
+  line gate (`rotcls.onnx`), symbol-digit repair, and forced-alignment text-layer
+  verification.
+- Keep `math: false` by default in the browser API to avoid downloading math
+  weights unless enabled.
+- Update `licenses/INDRA-MODEL-LICENSE` and `THIRD_PARTY_NOTICES.md` for the
+  v1.2.0 model license terms ($5M free commercial use threshold).
+- Refresh native parity references (`tests/fixtures/golden.json` and
+  `tests/fixtures/pdfium.json`) and run 251 upstream and browser tests in WASM
+  with 0 parity differences across all suites.
+
+### Fixed
+
+- Patch `table_rel._mean_logit` on 32-bit WebAssembly (`wasm32`) to use
+  `np.intp` indices for `np.add.reduceat`.
+- Preserve `xscale` session mappings in `scripts/fixtures.py` when tracing
+  native group recognizers.
+
+## [1.0.3] - 2026-11-14
 
 ### Changed
 
