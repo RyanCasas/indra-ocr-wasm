@@ -3,6 +3,58 @@ import { InferenceBackend } from './inference-backend';
 import { copyTensors, type TensorWire } from './protocol';
 
 const sessions = new Map<string, InferenceBackend<ort.InferenceSession>>();
+const modelMetadata = new Map<string, Record<string, string>>();
+
+/** Read ONNX ModelProto.metadata_props (field 14, StringStringEntryProto) without a full protobuf runtime. */
+function readOnnxMetadata(bytes: Uint8Array): Record<string, string> {
+  const out: Record<string, string> = {};
+  const td = new TextDecoder();
+  let i = 0;
+  const n = bytes.length;
+  const varint = () => {
+    let val = 0, shift = 0;
+    while (i < n) {
+      const b = bytes[i++];
+      val += (b & 0x7f) * (2 ** shift);
+      if ((b & 0x80) === 0) break;
+      shift += 7;
+    }
+    return val;
+  };
+  const skip = (wire: number) => {
+    if (wire === 0) varint();
+    else if (wire === 1) i += 8;
+    else if (wire === 2) { const len = varint(); i += len; }
+    else if (wire === 5) i += 4;
+    else i = n;
+  };
+  while (i < n) {
+    const tag = varint();
+    if (tag === 0) break;
+    const field = Math.floor(tag / 8), wire = tag & 7;
+    if (field === 14 && wire === 2) {
+      const len = varint();
+      const end = Math.min(n, i + len);
+      let k = '', v = '';
+      while (i < end) {
+        const sub = varint();
+        if (sub === 0) break;
+        const sf = Math.floor(sub / 8), sw = sub & 7;
+        if ((sf === 1 || sf === 2) && sw === 2) {
+          const slen = varint();
+          if (i + slen > end) { i = end; break; }
+          const s = td.decode(bytes.subarray(i, i + slen));
+          i += slen;
+          if (sf === 1) k = s; else v = s;
+        } else skip(sw);
+      }
+      i = end;
+      if (k) out[k] = v;
+    } else skip(wire);
+  }
+  return out;
+}
+
 self.onmessage = async ({ data }) => {
   if (data.kind === 'init') {
     try {
@@ -38,14 +90,26 @@ self.onmessage = async ({ data }) => {
           message => self.postMessage({ kind: 'progress', message: `${name}: ${message}` }), !forcedGpu);
         await backend.load();
         sessions.set(name, backend);
+        modelMetadata.set(name, readOnnxMetadata(new Uint8Array(bytes)));
       }
       const metadata = await Promise.all([...sessions].map(async ([name, s]) => {
         const session = await s.load();
-        return { name, inputs: session.inputNames, outputs: session.outputNames };
+        const inputMeta = Array.isArray(session.inputMetadata)
+          ? session.inputMetadata.map(m => ({ name: m.name, shape: m.isTensor ? [...m.shape] : [] }))
+          : session.inputNames.map(n => ({ name: n, shape: [] }));
+        return {
+          name,
+          inputs: session.inputNames,
+          outputs: session.outputNames,
+          inputMeta,
+          modelMeta: modelMetadata.get(name) ?? {},
+        };
       }));
       self.postMessage({ kind: 'ready',
         inputs: Object.fromEntries(metadata.map(s => [s.name, s.inputs])),
-        outputs: Object.fromEntries(metadata.map(s => [s.name, s.outputs])) });
+        outputs: Object.fromEntries(metadata.map(s => [s.name, s.outputs])),
+        inputMeta: Object.fromEntries(metadata.map(s => [s.name, s.inputMeta])),
+        modelMeta: Object.fromEntries(metadata.map(s => [s.name, s.modelMeta])) });
     } catch (e) { self.postMessage({ kind: 'error', error: String(e) }); }
   } else if (data.kind === 'run') {
     try {

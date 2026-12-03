@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from pyodide.ffi import to_js
 from js import Object
+import indra_bridge
 from indra_bridge import inference, input_names, output_names
 
 
@@ -38,10 +39,19 @@ class InferenceSession:
             raise RuntimeError(f"ONNX model is not loaded: {self.name}")
 
     def get_inputs(self):
-        return [SimpleNamespace(name=n) for n in input_names.get(self.name).to_py()]
+        meta = getattr(indra_bridge, "input_meta", None)
+        if meta is not None and meta.has(self.name):
+            return [SimpleNamespace(name=m["name"], shape=m.get("shape", []))
+                    for m in meta.get(self.name).to_py()]
+        return [SimpleNamespace(name=n, shape=[]) for n in input_names.get(self.name).to_py()]
 
     def get_outputs(self):
         return [SimpleNamespace(name=n) for n in output_names.get(self.name).to_py()]
+
+    def get_modelmeta(self):
+        meta = getattr(indra_bridge, "model_meta", None)
+        custom = meta.get(self.name).to_py() if meta is not None and meta.has(self.name) else {}
+        return SimpleNamespace(custom_metadata_map=custom)
 
     async def run(self, output_names, feed, run_options=None):
         # Transfer raw contiguous bytes, including int64 and bool. Never round

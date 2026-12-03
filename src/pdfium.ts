@@ -42,6 +42,22 @@ export async function createPdfium(wasmURL: string) {
         return [0, 8, 16, 24].map(i => m.getValue(ptr + i, 'double'));
       } finally { free(ptr); }
     },
+    fontInfo(text: number, index: number, buflen: number) {
+      const buf = alloc(buflen);
+      const flags = alloc(4);
+      try {
+        m.setValue(flags, 0, 'i32');
+        const len = p.FPDFText_GetFontInfo(text, index, buf, buflen, flags);
+        return [len, read(buf, Math.min(len, buflen)), m.getValue(flags, 'i32')];
+      } finally { free(buf); free(flags); }
+    },
+    looseCharbox(text: number, index: number) {
+      const ptr = alloc(16);
+      try {
+        if (!p.FPDFText_GetLooseCharBox(text, index, ptr)) return [];
+        return [0, 4, 8, 12].map(i => m.getValue(ptr + i, 'float'));
+      } finally { free(ptr); }
+    },
     setText(object: number, codeUnits: Uint16Array) {
       const ptr = alloc(codeUnits.byteLength);
       try {

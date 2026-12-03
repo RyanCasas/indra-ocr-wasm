@@ -7,7 +7,7 @@ when redistributing the project or prepared assets.
 ## Indra source code
 
 - Project: [datalab-to/indra](https://github.com/datalab-to/indra).
-- Revision: `ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4` (Indra OCR 1.1.2 plus unreleased fixes).
+- Revision: `0bd59f72b31e2e4dbeded4b59fac80cc7eca3250` (Indra OCR 1.2.0).
 - Location: `vendor/indra/indra_ocr/` and `vendor/indra/tests/`, copied unchanged.
 - Browser adaptations: `python/web_document.py`, `python/web_pipeline.py`, and
   `python/web_math.py` change inference calls to await asynchronous results.
@@ -16,9 +16,9 @@ when redistributing the project or prepared assets.
 ## Indra models and reference outputs
 
 - Publisher: [Datalab](https://huggingface.co/datalab-to/indra-ocr).
-- Revision: `bd02167fdf2005a19962cc15188f8496a2c87d3b` (`v1.1.0`).
+- Revision: `a04fa100e778192aa54d040a983983c6d3ee4ce5` (`v1.2.0`).
 - License: [AI PUBS OPEN RAIL-M LICENSE (MODIFIED)](licenses/INDRA-MODEL-LICENSE).
-- [Original license at the pinned revision](https://huggingface.co/datalab-to/indra-ocr/blob/bd02167fdf2005a19962cc15188f8496a2c87d3b/LICENSE).
+- [Original license at the pinned revision](https://huggingface.co/datalab-to/indra-ocr/blob/a04fa100e778192aa54d040a983983c6d3ee4ce5/LICENSE).
 
 `npm run assets` downloads unmodified weights and their license;
 [models.lock.json](models.lock.json) records SHA-256 hashes. Weights stay out of Git.

@@ -2,7 +2,7 @@
 
 # Indra OCR WASM
 
-Browser WebAssembly port of Indra OCR 1.1.2. The TypeScript API converts PDFs
+Browser WebAssembly port of Indra OCR 1.2.0. The TypeScript API converts PDFs
 and images locally into text, Markdown, and JSON with lines, bounding boxes,
 blocks, reading order, orientation, vertical-writing flags, and timings.
 

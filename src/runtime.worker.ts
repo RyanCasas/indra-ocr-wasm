@@ -41,13 +41,22 @@ async function init(options: any) {
     py.FS.writeFile(`/models/${name}`, bytes);
   }
   const required = ['det.onnx', 'rec.onnx', 'order.onnx', 'orient.onnx', 'script.onnx',
-    'rec_cjk.onnx', 'rec_rtl.onnx', 'rec_world.onnx', 'meta.json', 'lm.npz', 'lm_cjk.npz', 'lm_world.npz'];
-  if (options.math) required.push('mathcls.onnx', 'math_enc.onnx', 'math_dec_init.onnx', 'math_dec_step.onnx', 'math_meta.json');
+    'rec_cjk.onnx', 'rec_rtl.onnx', 'rec_world.onnx', 'rec_hw.onnx', 'hw.onnx', 'rotcls.onnx',
+    'tsr_rel.onnx', 'tsr_split.onnx', 'tsr_refine.onnx',
+    'meta.json', 'table_verify.json', 'lm.npz', 'lm_cjk.npz', 'lm_world.npz'];
+  if (options.math) required.push('mathcls.onnx', 'math_enc.onnx', 'math_dec_init.onnx',
+    'math_dec_step_kv.onnx', 'math_meta.json', 'math_accept.json', 'math_gate.json',
+    'math_span.onnx', 'math_span.json', 'math_span_img.onnx', 'math_span_img.json');
   for (const name of required) if (!files.includes(name)) throw new Error(`Model manifest lacks ${name}`);
   progress('Loading PDFium and ONNX models');
   const pdfium = await createPdfium(new URL('pdfium.wasm', runtimeURL).href);
   inferenceWorker = new Worker(new URL('./inference.worker.js', import.meta.url), { type: 'module' });
-  const metadata = await new Promise<{ inputs: Record<string, string[]>; outputs: Record<string, string[]> }>((resolve, reject) => {
+  const metadata = await new Promise<{
+    inputs: Record<string, string[]>;
+    outputs: Record<string, string[]>;
+    inputMeta?: Record<string, { name: string; shape?: (number | string)[] }[]>;
+    modelMeta?: Record<string, Record<string, string>>;
+  }>((resolve, reject) => {
     inferenceWorker.onerror = e => reject(new Error(e.message));
     inferenceWorker.onmessage = ({ data }) => {
       if (data.kind === 'progress') { progress(data.message); return; }
@@ -63,6 +72,8 @@ async function init(options: any) {
   py.registerJsModule('indra_bridge', {
     pdfium, input_names: new Map(Object.entries(metadata.inputs)),
     output_names: new Map(Object.entries(metadata.outputs)),
+    input_meta: new Map(Object.entries(metadata.inputMeta ?? {})),
+    model_meta: new Map(Object.entries(metadata.modelMeta ?? {})),
     inference(model: string, feed: unknown, outputs: unknown) {
       return inference.run(model, feed, outputs);
     },
@@ -72,7 +83,8 @@ async function init(options: any) {
   try {
     entry.configure(JSON.stringify({ mode: options.mode ?? 'auto', dpi: options.dpi ?? 200,
       pdf_order: options.pdfOrder ?? true, image_ocr: options.imageOcr ?? true,
-      furniture: options.furniture ?? false, math: options.math ?? false }));
+      furniture: options.furniture ?? false, math: options.math ?? false,
+      words: options.words ?? false }));
   } finally { entry.destroy(); }
   return { upstream: manifest.upstream, models: modelManifest.revision };
 }
