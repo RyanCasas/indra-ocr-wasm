@@ -1,6 +1,7 @@
 """Browser entry point for the asynchronous WASM pipeline."""
 import json
 from dataclasses import asdict
+from indra_ocr import model_dir
 from web_document import WebConverter
 from web_pipeline import WebOCR
 
@@ -12,11 +13,12 @@ def configure(options):
     config = json.loads(options)
     # Accepted by older browser callers; upstream 1.1+ uses model reading order.
     config.pop("pdf_order", None)
+    math = config.pop("math", False)
     ocr = WebOCR(
-        "/models",
+        model_dir("/models", variant=config.pop("variant"), math=math),
         threads=1,
         furniture=config.pop("furniture", False),
-        math=config.pop("math", False),
+        math=math,
         words=config.pop("words", False),
     )
     _converter = WebConverter(ocr, **config)

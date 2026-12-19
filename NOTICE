@@ -6,17 +6,20 @@ project are licensed under the Apache License, Version 2.0. See LICENSE.
 
 This project includes unmodified source code and tests from datalab-to/indra:
 https://github.com/datalab-to/indra
-Revision: 0e96b93c6810f17cf8352acbb4487cc9e45b66d5
+Revision: ac15e115c730c2a0f01d40d129f6bb045705e944
 The upstream license is preserved in vendor/indra/LICENSE.
 The Ryan Casas copyright notice does not replace upstream authorship or notices.
 The python/web_document.py, python/web_pipeline.py, and python/web_math.py files
 adapt upstream algorithms to asynchronous inference for the browser.
 
-Indra model weights are downloaded separately and are not licensed under
-Apache-2.0. Their Modified OpenRAIL-M license is preserved in
+Default Indra model weights are downloaded separately. Their Modified
+OpenRAIL-M license is preserved in
 licenses/INDRA-MODEL-LICENSE and accompanies prepared model assets.
 Model-generated reference outputs in tests/fixtures/golden.json are distributed
 under that same model license, including its use and redistribution conditions.
+
+Indra Tiny weights from https://huggingface.co/datalab-to/indra-tiny are
+licensed under Apache-2.0. Their license accompanies the prepared Tiny assets.
 
 See THIRD_PARTY_NOTICES.md for dependency and fixture attributions.
 This project is independent of Datalab and does not imply its endorsement.

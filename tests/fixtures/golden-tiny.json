@@ -1,0 +1,1115 @@
+{
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.2.5",
+    "opencv": "4.11.0",
+    "onnxruntime": "1.31.0",
+    "indra": "1.3.1"
+  },
+  "upstream": "ac15e115c730c2a0f01d40d129f6bb045705e944",
+  "suites": [
+    {
+      "name": "tiny",
+      "options": {
+        "variant": "tiny",
+        "words": true
+      },
+      "cases": [
+        {
+          "file": "scan.png",
+          "options": {},
+          "pages": [
+            {
+              "page": 0,
+              "lines": [
+                {
+                  "box": [
+                    90.7,
+                    107.0,
+                    538.2,
+                    140.1
+                  ],
+                  "text": "Indra WebAssembly OCR",
+                  "conf": 0.9958,
+                  "words": [
+                    {
+                      "box": [
+                        90.7,
+                        107.0,
+                        188.6,
+                        140.1
+                      ],
+                      "text": "Indra"
+                    },
+                    {
+                      "box": [
+                        206.6,
+                        107.0,
+                        453.3,
+                        140.1
+                      ],
+                      "text": "WebAssembly"
+                    },
+                    {
+                      "box": [
+                        471.3,
+                        107.0,
+                        538.2,
+                        140.1
+                      ],
+                      "text": "OCR"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    88.0,
+                    207.3,
+                    735.1,
+                    240.5
+                  ],
+                  "text": "All documents stay in your browser.",
+                  "conf": 0.9437,
+                  "words": [
+                    {
+                      "box": [
+                        93.4,
+                        207.3,
+                        146.7,
+                        240.5
+                      ],
+                      "text": "All"
+                    },
+                    {
+                      "box": [
+                        153.4,
+                        207.3,
+                        356.8,
+                        240.5
+                      ],
+                      "text": "documents"
+                    },
+                    {
+                      "box": [
+                        369.6,
+                        207.3,
+                        446.9,
+                        240.5
+                      ],
+                      "text": "stay"
+                    },
+                    {
+                      "box": [
+                        453.7,
+                        207.3,
+                        494.9,
+                        240.5
+                      ],
+                      "text": "in"
+                    },
+                    {
+                      "box": [
+                        507.7,
+                        207.3,
+                        591.0,
+                        240.5
+                      ],
+                      "text": "your"
+                    },
+                    {
+                      "box": [
+                        597.8,
+                        207.3,
+                        735.1,
+                        240.5
+                      ],
+                      "text": "browser."
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    93.2,
+                    306.5,
+                    910.3,
+                    341.2
+                  ],
+                  "text": "The quick brown fox jumps over the lazy dog.",
+                  "conf": 0.9903,
+                  "words": [
+                    {
+                      "box": [
+                        93.2,
+                        306.5,
+                        159.8,
+                        341.2
+                      ],
+                      "text": "The"
+                    },
+                    {
+                      "box": [
+                        173.0,
+                        306.5,
+                        272.3,
+                        341.2
+                      ],
+                      "text": "quick"
+                    },
+                    {
+                      "box": [
+                        279.2,
+                        306.5,
+                        397.2,
+                        341.2
+                      ],
+                      "text": "brown"
+                    },
+                    {
+                      "box": [
+                        404.2,
+                        306.5,
+                        466.0,
+                        341.2
+                      ],
+                      "text": "fox"
+                    },
+                    {
+                      "box": [
+                        466.7,
+                        306.5,
+                        591.0,
+                        341.2
+                      ],
+                      "text": "jumps"
+                    },
+                    {
+                      "box": [
+                        597.9,
+                        306.5,
+                        684.7,
+                        341.2
+                      ],
+                      "text": "over"
+                    },
+                    {
+                      "box": [
+                        685.4,
+                        306.5,
+                        753.5,
+                        341.2
+                      ],
+                      "text": "the"
+                    },
+                    {
+                      "box": [
+                        760.4,
+                        306.5,
+                        841.0,
+                        341.2
+                      ],
+                      "text": "lazy"
+                    },
+                    {
+                      "box": [
+                        854.2,
+                        306.5,
+                        910.3,
+                        341.2
+                      ],
+                      "text": "dog."
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    91.4,
+                    406.9,
+                    652.3,
+                    435.4
+                  ],
+                  "text": "Invoice 2026: total 123.45 EUR",
+                  "conf": 0.9876,
+                  "words": [
+                    {
+                      "box": [
+                        91.4,
+                        406.9,
+                        222.6,
+                        435.4
+                      ],
+                      "text": "Invoice"
+                    },
+                    {
+                      "box": [
+                        238.6,
+                        406.9,
+                        345.6,
+                        435.4
+                      ],
+                      "text": "2026:"
+                    },
+                    {
+                      "box": [
+                        351.3,
+                        406.9,
+                        437.8,
+                        435.4
+                      ],
+                      "text": "total"
+                    },
+                    {
+                      "box": [
+                        448.6,
+                        406.9,
+                        571.1,
+                        435.4
+                      ],
+                      "text": "123.45"
+                    },
+                    {
+                      "box": [
+                        587.0,
+                        406.9,
+                        652.3,
+                        435.4
+                      ],
+                      "text": "EUR"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    90.4,
+                    505.8,
+                    795.5,
+                    540.9
+                  ],
+                  "text": "Unicode: café, España, über, EAAnvıká.",
+                  "conf": 0.947,
+                  "words": [
+                    {
+                      "box": [
+                        94.8,
+                        505.8,
+                        263.1,
+                        540.9
+                      ],
+                      "text": "Unicode:"
+                    },
+                    {
+                      "box": [
+                        263.6,
+                        505.8,
+                        363.1,
+                        540.9
+                      ],
+                      "text": "café,"
+                    },
+                    {
+                      "box": [
+                        363.5,
+                        505.8,
+                        519.3,
+                        540.9
+                      ],
+                      "text": "España,"
+                    },
+                    {
+                      "box": [
+                        519.8,
+                        505.8,
+                        625.6,
+                        540.9
+                      ],
+                      "text": "über,"
+                    },
+                    {
+                      "box": [
+                        626.0,
+                        505.8,
+                        795.5,
+                        540.9
+                      ],
+                      "text": "EAAnvıká."
+                    }
+                  ]
+                }
+              ],
+              "markdown": "## Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, EAAnvıká.",
+              "source": "ocr",
+              "note": "order=model",
+              "blocks": [
+                {
+                  "label": "Section-Header",
+                  "bbox": [
+                    90.7,
+                    107.0,
+                    538.2,
+                    140.1
+                  ],
+                  "text": "Indra WebAssembly OCR"
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    88.0,
+                    207.3,
+                    735.1,
+                    240.5
+                  ],
+                  "text": "All documents stay in your browser."
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    93.2,
+                    306.5,
+                    910.3,
+                    341.2
+                  ],
+                  "text": "The quick brown fox jumps over the lazy dog."
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    91.4,
+                    406.9,
+                    652.3,
+                    435.4
+                  ],
+                  "text": "Invoice 2026: total 123.45 EUR"
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    90.4,
+                    505.8,
+                    795.5,
+                    540.9
+                  ],
+                  "text": "Unicode: café, España, über, EAAnvıká."
+                }
+              ],
+              "rotation": 0,
+              "skew": 0.0,
+              "vertical": false,
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, EAAnvıká."
+            }
+          ]
+        },
+        {
+          "file": "turned.png",
+          "options": {},
+          "pages": [
+            {
+              "page": 0,
+              "lines": [
+                {
+                  "box": [
+                    90.7,
+                    107.0,
+                    538.2,
+                    140.1
+                  ],
+                  "text": "Indra WebAssembly OCR",
+                  "conf": 0.9958,
+                  "words": [
+                    {
+                      "box": [
+                        90.7,
+                        107.0,
+                        188.6,
+                        140.1
+                      ],
+                      "text": "Indra"
+                    },
+                    {
+                      "box": [
+                        206.6,
+                        107.0,
+                        453.3,
+                        140.1
+                      ],
+                      "text": "WebAssembly"
+                    },
+                    {
+                      "box": [
+                        471.3,
+                        107.0,
+                        538.2,
+                        140.1
+                      ],
+                      "text": "OCR"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    88.0,
+                    207.3,
+                    735.1,
+                    240.5
+                  ],
+                  "text": "All documents stay in your browser.",
+                  "conf": 0.9437,
+                  "words": [
+                    {
+                      "box": [
+                        93.4,
+                        207.3,
+                        146.7,
+                        240.5
+                      ],
+                      "text": "All"
+                    },
+                    {
+                      "box": [
+                        153.4,
+                        207.3,
+                        356.8,
+                        240.5
+                      ],
+                      "text": "documents"
+                    },
+                    {
+                      "box": [
+                        369.6,
+                        207.3,
+                        446.9,
+                        240.5
+                      ],
+                      "text": "stay"
+                    },
+                    {
+                      "box": [
+                        453.7,
+                        207.3,
+                        494.9,
+                        240.5
+                      ],
+                      "text": "in"
+                    },
+                    {
+                      "box": [
+                        507.7,
+                        207.3,
+                        591.0,
+                        240.5
+                      ],
+                      "text": "your"
+                    },
+                    {
+                      "box": [
+                        597.8,
+                        207.3,
+                        735.1,
+                        240.5
+                      ],
+                      "text": "browser."
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    93.2,
+                    306.5,
+                    910.3,
+                    341.2
+                  ],
+                  "text": "The quick brown fox jumps over the lazy dog.",
+                  "conf": 0.9903,
+                  "words": [
+                    {
+                      "box": [
+                        93.2,
+                        306.5,
+                        159.8,
+                        341.2
+                      ],
+                      "text": "The"
+                    },
+                    {
+                      "box": [
+                        173.0,
+                        306.5,
+                        272.3,
+                        341.2
+                      ],
+                      "text": "quick"
+                    },
+                    {
+                      "box": [
+                        279.2,
+                        306.5,
+                        397.2,
+                        341.2
+                      ],
+                      "text": "brown"
+                    },
+                    {
+                      "box": [
+                        404.2,
+                        306.5,
+                        466.0,
+                        341.2
+                      ],
+                      "text": "fox"
+                    },
+                    {
+                      "box": [
+                        466.7,
+                        306.5,
+                        591.0,
+                        341.2
+                      ],
+                      "text": "jumps"
+                    },
+                    {
+                      "box": [
+                        597.9,
+                        306.5,
+                        684.7,
+                        341.2
+                      ],
+                      "text": "over"
+                    },
+                    {
+                      "box": [
+                        685.4,
+                        306.5,
+                        753.5,
+                        341.2
+                      ],
+                      "text": "the"
+                    },
+                    {
+                      "box": [
+                        760.4,
+                        306.5,
+                        841.0,
+                        341.2
+                      ],
+                      "text": "lazy"
+                    },
+                    {
+                      "box": [
+                        854.2,
+                        306.5,
+                        910.3,
+                        341.2
+                      ],
+                      "text": "dog."
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    91.4,
+                    406.9,
+                    652.3,
+                    435.4
+                  ],
+                  "text": "Invoice 2026: total 123.45 EUR",
+                  "conf": 0.9876,
+                  "words": [
+                    {
+                      "box": [
+                        91.4,
+                        406.9,
+                        222.6,
+                        435.4
+                      ],
+                      "text": "Invoice"
+                    },
+                    {
+                      "box": [
+                        238.6,
+                        406.9,
+                        345.6,
+                        435.4
+                      ],
+                      "text": "2026:"
+                    },
+                    {
+                      "box": [
+                        351.3,
+                        406.9,
+                        437.8,
+                        435.4
+                      ],
+                      "text": "total"
+                    },
+                    {
+                      "box": [
+                        448.6,
+                        406.9,
+                        571.1,
+                        435.4
+                      ],
+                      "text": "123.45"
+                    },
+                    {
+                      "box": [
+                        587.0,
+                        406.9,
+                        652.3,
+                        435.4
+                      ],
+                      "text": "EUR"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    90.4,
+                    505.8,
+                    795.5,
+                    540.9
+                  ],
+                  "text": "Unicode: café, España, über, EAAnvıká.",
+                  "conf": 0.947,
+                  "words": [
+                    {
+                      "box": [
+                        94.8,
+                        505.8,
+                        263.1,
+                        540.9
+                      ],
+                      "text": "Unicode:"
+                    },
+                    {
+                      "box": [
+                        263.6,
+                        505.8,
+                        363.1,
+                        540.9
+                      ],
+                      "text": "café,"
+                    },
+                    {
+                      "box": [
+                        363.5,
+                        505.8,
+                        519.3,
+                        540.9
+                      ],
+                      "text": "España,"
+                    },
+                    {
+                      "box": [
+                        519.8,
+                        505.8,
+                        625.6,
+                        540.9
+                      ],
+                      "text": "über,"
+                    },
+                    {
+                      "box": [
+                        626.0,
+                        505.8,
+                        795.5,
+                        540.9
+                      ],
+                      "text": "EAAnvıká."
+                    }
+                  ]
+                }
+              ],
+              "markdown": "## Indra WebAssembly OCR\n\nAll documents stay in your browser.\n\nThe quick brown fox jumps over the lazy dog.\n\nInvoice 2026: total 123.45 EUR\n\nUnicode: café, España, über, EAAnvıká.",
+              "source": "ocr",
+              "note": "order=model",
+              "blocks": [
+                {
+                  "label": "Section-Header",
+                  "bbox": [
+                    90.7,
+                    107.0,
+                    538.2,
+                    140.1
+                  ],
+                  "text": "Indra WebAssembly OCR"
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    88.0,
+                    207.3,
+                    735.1,
+                    240.5
+                  ],
+                  "text": "All documents stay in your browser."
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    93.2,
+                    306.5,
+                    910.3,
+                    341.2
+                  ],
+                  "text": "The quick brown fox jumps over the lazy dog."
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    91.4,
+                    406.9,
+                    652.3,
+                    435.4
+                  ],
+                  "text": "Invoice 2026: total 123.45 EUR"
+                },
+                {
+                  "label": "Text",
+                  "bbox": [
+                    90.4,
+                    505.8,
+                    795.5,
+                    540.9
+                  ],
+                  "text": "Unicode: café, España, über, EAAnvıká."
+                }
+              ],
+              "rotation": 90,
+              "skew": 0.0,
+              "vertical": false,
+              "text": "Indra WebAssembly OCR\nAll documents stay in your browser.\nThe quick brown fox jumps over the lazy dog.\nInvoice 2026: total 123.45 EUR\nUnicode: café, España, über, EAAnvıká."
+            }
+          ]
+        },
+        {
+          "file": "table.pdf",
+          "options": {},
+          "pages": [
+            {
+              "page": 0,
+              "lines": [
+                {
+                  "box": [
+                    168.1,
+                    130.6,
+                    622.5,
+                    184.2
+                  ],
+                  "text": "Quarterly report",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        169.8,
+                        130.6,
+                        431.8,
+                        184.2
+                      ],
+                      "text": "Quarterly"
+                    },
+                    {
+                      "box": [
+                        442.2,
+                        130.6,
+                        622.5,
+                        184.2
+                      ],
+                      "text": "report"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    180.3,
+                    392.0,
+                    331.0,
+                    421.6
+                  ],
+                  "text": "Product",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        183.2,
+                        392.0,
+                        331.0,
+                        421.6
+                      ],
+                      "text": "Product"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    666.2,
+                    393.9,
+                    769.0,
+                    421.5
+                  ],
+                  "text": "Units",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        671.2,
+                        393.9,
+                        765.6,
+                        421.5
+                      ],
+                      "text": "Units"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    1134.6,
+                    394.3,
+                    1232.9,
+                    421.2
+                  ],
+                  "text": "Total",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        1141.4,
+                        394.3,
+                        1232.9,
+                        421.2
+                      ],
+                      "text": "Total"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    179.6,
+                    505.5,
+                    293.1,
+                    540.3
+                  ],
+                  "text": "Paper",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        181.3,
+                        505.5,
+                        293.1,
+                        540.3
+                      ],
+                      "text": "Paper"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    666.2,
+                    505.7,
+                    713.1,
+                    533.3
+                  ],
+                  "text": "12",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        669.7,
+                        505.7,
+                        712.9,
+                        533.3
+                      ],
+                      "text": "12"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    1138.7,
+                    504.8,
+                    1276.2,
+                    533.4
+                  ],
+                  "text": "120.00",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        1141.6,
+                        504.8,
+                        1272.5,
+                        533.4
+                      ],
+                      "text": "120.00"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    180.5,
+                    616.6,
+                    240.6,
+                    645.0
+                  ],
+                  "text": "Ink",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        180.5,
+                        616.6,
+                        239.5,
+                        645.0
+                      ],
+                      "text": "Ink"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    666.5,
+                    618.8,
+                    691.3,
+                    644.2
+                  ],
+                  "text": "3",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        670.1,
+                        618.8,
+                        687.8,
+                        644.2
+                      ],
+                      "text": "3"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    1138.8,
+                    615.9,
+                    1250.3,
+                    643.9
+                  ],
+                  "text": "45.00",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        1141.3,
+                        615.9,
+                        1247.6,
+                        643.9
+                      ],
+                      "text": "45.00"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    180.6,
+                    729.0,
+                    266.2,
+                    756.6
+                  ],
+                  "text": "Sum",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        183.4,
+                        729.0,
+                        258.5,
+                        756.6
+                      ],
+                      "text": "Sum"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    670.4,
+                    729.0,
+                    713.2,
+                    757.1
+                  ],
+                  "text": "15",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        670.4,
+                        729.0,
+                        713.2,
+                        757.1
+                      ],
+                      "text": "15"
+                    }
+                  ]
+                },
+                {
+                  "box": [
+                    1138.7,
+                    727.8,
+                    1276.2,
+                    756.3
+                  ],
+                  "text": "165.00",
+                  "conf": 1.0,
+                  "words": [
+                    {
+                      "box": [
+                        1141.6,
+                        727.8,
+                        1272.5,
+                        756.3
+                      ],
+                      "text": "165.00"
+                    }
+                  ]
+                }
+              ],
+              "markdown": "## Quarterly report\n\n<table>\n<tr><th>Product</th><th>Units</th><th>Total</th></tr>\n<tr><td>Paper</td><td>12</td><td>120.00</td></tr>\n<tr><td>Ink</td><td>3</td><td>45.00</td></tr>\n<tr><td>Sum</td><td>15</td><td>165.00</td></tr>\n</table>",
+              "source": "text",
+              "note": "order=model",
+              "blocks": [
+                {
+                  "label": "Section-Header",
+                  "bbox": [
+                    168.1,
+                    130.6,
+                    622.5,
+                    184.2
+                  ],
+                  "text": "Quarterly report"
+                },
+                {
+                  "label": "Table",
+                  "bbox": [
+                    179.6,
+                    392.0,
+                    1276.2,
+                    757.1
+                  ],
+                  "text": "Product\nUnits\nTotal\nPaper\n12\n120.00\nInk\n3\n45.00\nSum\n15\n165.00"
+                }
+              ],
+              "rotation": 0,
+              "skew": 0.0,
+              "vertical": false,
+              "text": "Quarterly report\nProduct\nUnits\nTotal\nPaper\n12\n120.00\nInk\n3\n45.00\nSum\n15\n165.00"
+            }
+          ]
+        }
+      ],
+      "nativeModelCalls": {
+        "orient": 2,
+        "det": 3,
+        "rec": 7,
+        "order": 3,
+        "tsr_split": 1,
+        "tsr_rel": 1
+      }
+    }
+  ]
+}

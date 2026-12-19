@@ -1,7 +1,9 @@
 export interface IndraOptions {
   /** Directory produced by npm run assets (default: /runtime/). */
   runtimeURL?: string | URL;
-  /** Versioned weights directory with manifest.json (default: /models/). */
+  /** Model set. Tiny supports printed Latin text, layout and tables. */
+  variant?: 'default' | 'tiny';
+  /** Directory containing this variant's manifest.json (default: /models/ or /models/tiny/). */
   modelURL?: string | URL;
   /** auto: prefer WebGPU, keep math on CPU, and recover on WASM.
    * webgpu: request WebGPU for all models including math; fail if unavailable.
@@ -13,7 +15,7 @@ export interface IndraOptions {
   pdfOrder?: boolean;
   imageOcr?: boolean;
   furniture?: boolean;
-  /** Enable math recognition (default: false). Backend selection also applies to math. */
+  /** Enable math recognition on the default variant (default: false). */
   math?: boolean;
   /** Include per-word bounding boxes on each line (default: false). */
   words?: boolean;
@@ -68,6 +70,9 @@ export class Indra {
   }
 
   static async create(options: IndraOptions = {}): Promise<Indra> {
+    const { variant = 'default' } = options;
+    if (variant !== 'default' && variant !== 'tiny') throw new TypeError('Invalid variant');
+    if (variant === 'tiny' && options.math) throw new TypeError('The tiny variant does not support math');
     if (options.backend !== undefined && !['auto', 'webgpu', 'wasm'].includes(options.backend)) throw new TypeError('Invalid backend');
     if (options.mode !== undefined && !['auto', 'ocr', 'text'].includes(options.mode)) throw new TypeError('Invalid mode');
     if (options.dpi !== undefined && (!Number.isFinite(options.dpi) || options.dpi <= 0)) throw new TypeError('dpi must be positive');
@@ -82,8 +87,9 @@ export class Indra {
       return resolved.href;
     };
     try {
-      Object.assign(client.versions, await client.request('init', { options: { ...config,
-        runtimeURL: directory(runtimeURL ?? '/runtime/'), modelURL: directory(modelURL ?? '/models/') } }));
+      Object.assign(client.versions, await client.request('init', { options: { ...config, variant,
+        runtimeURL: directory(runtimeURL ?? '/runtime/'),
+        modelURL: directory(modelURL ?? (variant === 'tiny' ? '/models/tiny/' : '/models/')) } }));
       return client;
     } catch (e) { client.dispose(); throw e; }
   }

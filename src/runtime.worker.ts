@@ -30,6 +30,19 @@ async function init(options: any) {
   // Metadata and n-gram tables live in Python; ONNX weights stay in the ORT worker.
   const modelManifest = JSON.parse(new TextDecoder().decode(await get(new URL('manifest.json', options.modelURL).href)));
   const files: string[] = modelManifest.files.filter((f: string) => options.math || !f.startsWith('math'));
+  // Manifests prepared before variant support contain the default models.
+  if ((modelManifest.variant ?? 'default') !== options.variant) {
+    throw new Error(`Model manifest does not match variant '${options.variant}'. Check modelURL.`);
+  }
+  const required = ['det.onnx', 'rec.onnx', 'order.onnx', 'orient.onnx',
+    'tsr_rel.onnx', 'tsr_split.onnx', 'meta.json', 'table_verify.json'];
+  if (options.variant === 'default') required.push('script.onnx', 'rec_cjk.onnx', 'rec_rtl.onnx',
+    'rec_world.onnx', 'rec_hw.onnx', 'hw.onnx', 'rotcls.onnx', 'tsr_refine.onnx',
+    'lm.npz', 'lm_cjk.npz', 'lm_world.npz');
+  if (options.math) required.push('mathcls.onnx', 'math_enc.onnx', 'math_dec_init.onnx',
+    'math_dec_step_kv.onnx', 'math_meta.json', 'math_accept.json', 'math_gate.json',
+    'math_span.onnx', 'math_span.json', 'math_span_img.onnx', 'math_span_img.json');
+  for (const name of required) if (!files.includes(name)) throw new Error(`Model manifest lacks ${name}`);
   for (const name of files) {
     let bytes = new Uint8Array();
     if (name.endsWith('.json') || name.endsWith('.npz')) {
@@ -40,14 +53,6 @@ async function init(options: any) {
     }
     py.FS.writeFile(`/models/${name}`, bytes);
   }
-  const required = ['det.onnx', 'rec.onnx', 'order.onnx', 'orient.onnx', 'script.onnx',
-    'rec_cjk.onnx', 'rec_rtl.onnx', 'rec_world.onnx', 'rec_hw.onnx', 'hw.onnx', 'rotcls.onnx',
-    'tsr_rel.onnx', 'tsr_split.onnx', 'tsr_refine.onnx',
-    'meta.json', 'table_verify.json', 'lm.npz', 'lm_cjk.npz', 'lm_world.npz'];
-  if (options.math) required.push('mathcls.onnx', 'math_enc.onnx', 'math_dec_init.onnx',
-    'math_dec_step_kv.onnx', 'math_meta.json', 'math_accept.json', 'math_gate.json',
-    'math_span.onnx', 'math_span.json', 'math_span_img.onnx', 'math_span_img.json');
-  for (const name of required) if (!files.includes(name)) throw new Error(`Model manifest lacks ${name}`);
   progress('Loading PDFium and ONNX models');
   const pdfium = await createPdfium(new URL('pdfium.wasm', runtimeURL).href);
   inferenceWorker = new Worker(new URL('./inference.worker.js', import.meta.url), { type: 'module' });
@@ -84,7 +89,7 @@ async function init(options: any) {
     entry.configure(JSON.stringify({ mode: options.mode ?? 'auto', dpi: options.dpi ?? 200,
       pdf_order: options.pdfOrder ?? true, image_ocr: options.imageOcr ?? true,
       furniture: options.furniture ?? false, math: options.math ?? false,
-      words: options.words ?? false }));
+      variant: options.variant, words: options.words ?? false }));
   } finally { entry.destroy(); }
   return { upstream: manifest.upstream, models: modelManifest.revision };
 }

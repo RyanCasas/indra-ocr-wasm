@@ -2,6 +2,22 @@
 
 Versions track `@ryancasas/indra-ocr-wasm`, independently of Indra OCR. Dates use UTC.
 
+## Unreleased
+
+### Added
+
+- Select Indra Tiny with `createIndra({ variant: 'tiny' })` for printed Latin
+  text, orientation, reading order and tables. Tiny uses six Apache-2.0 ONNX
+  models and rejects `math: true`.
+- Prepare both model sets with `indra-ocr-assets` or select one with
+  `--variant tiny` or `--variant default`. Each has a separate pinned manifest.
+- Compare Tiny against native OCR, word boxes, rotated scans and table output.
+
+### Changed
+
+- Upgrade vendored Indra OCR to v1.3.1 (`ac15e115c730c2a0f01d40d129f6bb045705e944`).
+  The default model set stays at v1.2.0 and math remains opt-in.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

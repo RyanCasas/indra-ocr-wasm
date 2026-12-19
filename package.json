@@ -13,6 +13,7 @@
     "dist",
     "scripts/assets.mjs",
     "models.lock.json",
+    "models.tiny.lock.json",
     "python/**/*.py",
     "vendor/indra/indra_ocr/**/*.py",
     "vendor/indra/REVISION",
