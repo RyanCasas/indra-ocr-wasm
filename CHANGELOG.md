@@ -2,7 +2,7 @@
 
 Versions track `@ryancasas/indra-ocr-wasm`, independently of Indra OCR. Dates use UTC.
 
-## Unreleased
+## [1.2.0] - 2026-12-19
 
 ### Added
 
