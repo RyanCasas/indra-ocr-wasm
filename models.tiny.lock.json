@@ -1,0 +1,25 @@
+{
+  "revision": "3ad0f39b22b21028792139f257a80986b51ea51b",
+  "files": [
+    "LICENSE",
+    "det.onnx",
+    "meta.json",
+    "order.onnx",
+    "orient.onnx",
+    "rec.onnx",
+    "table_verify.json",
+    "tsr_rel.onnx",
+    "tsr_split.onnx"
+  ],
+  "sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "det.onnx": "3b7af3238a3fdc7edb042a169b977bcc9fa24675ba89d580e0603c4ba4132c82",
+    "meta.json": "269982c8d877324427ab90c2a99b3d07995a168e8f3873e5ef8cedcb6886e3bd",
+    "order.onnx": "bed19d0e6d1fdc4b536d920765efdcd68362c9a81033c1e793b39720d88b064c",
+    "orient.onnx": "1d3b50d64ac37774475db48511ae2c0e8819e0728df3af43bde4dd5138773592",
+    "rec.onnx": "b8606c991c411b4f7c95dbe0b87d4de952bcb1fe418190ddfbc53a5080d17019",
+    "table_verify.json": "3aa1e21044109c17d46842f8306b68c4919e506840fa3a76ba071ca2c850edd9",
+    "tsr_rel.onnx": "587225948bd8dd39be9cdb41d932084dd35a33f16258cba2cc2609059899a0a1",
+    "tsr_split.onnx": "644528ba4c613967dad4ad2b3d7c71e59b7a193b7f785b23858d14bff9425371"
+  }
+}

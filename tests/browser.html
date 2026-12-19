@@ -4,6 +4,12 @@
 <h1>Indra OCR · WebAssembly</h1>
 <p>Documents are processed in this browser. No files are sent to a server.</p>
 <button id="tests">Run upstream and parity tests</button>
+<label>OCR model
+  <select id="variant">
+    <option value="default">Default (multilingual)</option>
+    <option value="tiny">Tiny (printed Latin text)</option>
+  </select>
+</label>
 <label>Convert a PDF or image <input id="file" type="file" accept="application/pdf,image/*"></label>
 <pre id="log" role="status">Ready.</pre><textarea id="output" aria-label="OCR output" readonly></textarea>
 <script type="module">
@@ -21,8 +27,9 @@ window.runTests = async (options = {}) => {
   try {
     engine?.dispose(); engine = await makeEngine(options);
     const integrity = await (await fetch('/vendor/indra/integrity.json')).json();
-    const files = Object.keys(integrity).filter(name => name.startsWith('tests/') && name.endsWith('.py'))
+    const files = Object.keys(integrity).filter(name => name.endsWith('.py') && (name.startsWith('tests/') || name.startsWith('tools/')))
       .map(name => ({ path:'/upstream/'+name, url: location.origin+'/vendor/indra/'+name }));
+    files.push({path:'/app/huggingface_hub/utils.py',url:location.origin+'/tests/hub_utils.py'});
     files.push({path:'/browser-tests/test_pdfium.py',url:location.origin+'/tests/test_pdfium.py'});
     files.push({path:'/browser-tests/browser_inference.py',url:location.origin+'/tests/browser_inference.py'});
     for (const name of ['digital.pdf','locked.pdf','rotated.pdf','cropped.pdf','invisible.pdf','pdfium.json']) {
@@ -32,8 +39,9 @@ window.runTests = async (options = {}) => {
     window.testState.pytest = code;
     if (code) throw new Error('pytest exit code: '+code);
     const golden = await (await fetch('/tests/fixtures/golden.json')).json();
+    const tiny = await (await fetch('/tests/fixtures/golden-tiny.json')).json();
     const results = [];
-    for (const suite of golden.suites) {
+    for (const suite of [...tiny.suites, ...golden.suites]) {
       engine.dispose(); engine = await makeEngine({...suite.options,...options});
       for (const test of suite.cases) {
         const input = await (await fetch('/tests/fixtures/'+test.file)).arrayBuffer();
@@ -67,7 +75,13 @@ window.runTests = async (options = {}) => {
 };
 document.querySelector('#tests').onclick=()=>window.runTests();
 document.querySelector('#file').onchange=async e=>{
-  try { engine?.dispose(); engine=await makeEngine(); const pages=await engine.convert(e.target.files[0]);
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = ''; // Allow comparing the same document with the other model.
+  try {
+    engine?.dispose();
+    engine=await makeEngine({variant:document.querySelector('#variant').value});
+    const pages=await engine.convert(file);
     document.querySelector('#output').value=pages.map(p=>p.markdown??p.text).join('\n\n'); write(`Read ${pages.length} pages.`);
   } catch(e) { write(String(e)); }
 };

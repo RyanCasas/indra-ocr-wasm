@@ -7,13 +7,14 @@ when redistributing the project or prepared assets.
 ## Indra source code
 
 - Project: [datalab-to/indra](https://github.com/datalab-to/indra).
-- Revision: `0bd59f72b31e2e4dbeded4b59fac80cc7eca3250` (Indra OCR 1.2.0).
-- Location: `vendor/indra/indra_ocr/` and `vendor/indra/tests/`, copied unchanged.
+- Revision: `ac15e115c730c2a0f01d40d129f6bb045705e944` (Indra OCR 1.3.1).
+- Location: `vendor/indra/indra_ocr/`, `vendor/indra/tests/`, and
+  `vendor/indra/tools/check_hf_models.py`, copied unchanged.
 - Browser adaptations: `python/web_document.py`, `python/web_pipeline.py`, and
   `python/web_math.py` change inference calls to await asynchronous results.
 - License: [Apache-2.0](vendor/indra/LICENSE).
 
-## Indra models and reference outputs
+## Default Indra models and reference outputs
 
 - Publisher: [Datalab](https://huggingface.co/datalab-to/indra-ocr).
 - Revision: `a04fa100e778192aa54d040a983983c6d3ee4ce5` (`v1.2.0`).
@@ -28,6 +29,16 @@ redistributing outputs. It includes use, commercial, competition, attribution,
 and redistribution conditions; paragraph 8 covers outputs and share-alike
 licensing. It also governs the model-generated references in
 `tests/fixtures/golden.json`.
+
+## Indra Tiny models
+
+- Publisher: [Datalab](https://huggingface.co/datalab-to/indra-tiny).
+- Revision: `3ad0f39b22b21028792139f257a80986b51ea51b` (`v1`).
+- License: [Apache-2.0 at the pinned revision](https://huggingface.co/datalab-to/indra-tiny/blob/3ad0f39b22b21028792139f257a80986b51ea51b/LICENSE).
+
+[models.tiny.lock.json](models.tiny.lock.json) pins the unmodified Tiny files
+and their license by SHA-256. `npm run assets -- --variant tiny` downloads only
+this model set. The Tiny reference outputs are in `tests/fixtures/golden-tiny.json`.
 
 ## Browser runtime
 

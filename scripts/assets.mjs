@@ -7,12 +7,19 @@ import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({ options: {
   'out-dir': { type: 'string', default: 'public' },
+  variant: { type: 'string', default: 'all' },
   help: { type: 'boolean', short: 'h' },
 } });
 if (values.help) {
-  console.log('Usage: indra-ocr-assets [--out-dir <directory>]\n\nPrepares runtime/ and models/ in the output directory (default: ./public).\nDownloads pinned runtime archives and model weights; see the model license\nbefore downloading or hosting: https://github.com/RyanCasas/indra-ocr-wasm/blob/main/licenses/INDRA-MODEL-LICENSE');
+  console.log(`Usage: indra-ocr-assets [--out-dir <directory>] [--variant all|default|tiny]
+
+Prepares runtime/ and models/ in the output directory (default: ./public).
+Downloads both model sets by default. Use --variant tiny for Apache-2.0 models
+only. Before downloading or hosting the default weights, see their license:
+https://github.com/RyanCasas/indra-ocr-wasm/blob/main/licenses/INDRA-MODEL-LICENSE`);
   process.exit(0);
 }
+if (!['all', 'default', 'tiny'].includes(values.variant)) throw new Error('--variant must be all, default or tiny');
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(values['out-dir']);
 const runtime = join(output, 'runtime');
@@ -35,8 +42,6 @@ async function packageDirectory(name) {
 const pyodide = await packageDirectory('pyodide');
 const pdfium = await packageDirectory('@embedpdf/pdfium');
 const ort = await packageDirectory('onnxruntime-web');
-const modelLock = JSON.parse(await readFile(join(root, 'models.lock.json'), 'utf8'));
-const revision = modelLock.revision;
 await mkdir(`${runtime}/pyodide`, { recursive: true });
 for (const name of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) {
   await cp(join(pyodide, name), `${runtime}/pyodide/${name}`);
@@ -95,13 +100,18 @@ await writeFile(`${runtime}/python/manifest.json`, JSON.stringify({
 await cp(join(root, 'vendor/indra/LICENSE'), `${runtime}/python/INDRA-LICENSE`);
 await cp(join(pdfium, 'LICENSE.pdfium'), `${runtime}/PDFIUM-LICENSE`);
 await cp(join(pdfium, 'LICENSE'), `${runtime}/EMBEDPDF-LICENSE`);
-await mkdir(models, { recursive: true });
-const files = modelLock.files;
-// Weights are pinned to an immutable Hugging Face commit, never a moving tag.
-for (const name of files) await download(`https://huggingface.co/datalab-to/indra-ocr/resolve/${revision}/${name}`, join(models, name), modelLock.sha256[name]);
-const hashes = Object.fromEntries(await Promise.all(files.map(async name => [name,
-  createHash('sha256').update(await readFile(join(models, name))).digest('hex')])));
-await writeFile(join(models, 'manifest.json'), JSON.stringify({ revision, files, sha256: hashes }, null, 2));
+for (const [variant, repo, lockFile, directory] of [
+  ['default', 'indra-ocr', 'models.lock.json', models],
+  ['tiny', 'indra-tiny', 'models.tiny.lock.json', join(models, 'tiny')],
+]) {
+  if (values.variant !== 'all' && values.variant !== variant) continue;
+  const { revision, files, sha256 } = JSON.parse(await readFile(join(root, lockFile), 'utf8'));
+  await mkdir(directory, { recursive: true });
+  for (const name of files) {
+    await download(`https://huggingface.co/datalab-to/${repo}/resolve/${revision}/${name}`, join(directory, name), sha256[name]);
+  }
+  await writeFile(join(directory, 'manifest.json'), JSON.stringify({ variant, revision, files, sha256 }, null, 2));
+}
 for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']) {
   await cp(join(root, file), `${runtime}/${file}`);
 }

@@ -3,7 +3,7 @@
 # Indra OCR WASM
 
 Browser WebAssembly port of [Indra OCR](https://github.com/datalab-to/indra)
-1.2.0. The TypeScript API converts PDFs and images locally into text, Markdown,
+1.3.1. The TypeScript API converts PDFs and images locally into text, Markdown,
 and JSON with lines, bounding boxes, blocks, reading order, orientation,
 vertical-writing flags, and timings.
 
@@ -12,8 +12,8 @@ compiled to WASM, with ONNX Runtime Web for inference and PDFium WASM for PDFs.
 Users need no Python installation or OCR server.
 
 Code and models are pinned; see [third-party notices](THIRD_PARTY_NOTICES.md)
-for revisions and licenses. This port's original code is Apache-2.0. Model
-weights and generated outputs use a separate
+for revisions and licenses. This port's original code and the **Tiny** model weights
+use Apache-2.0. The **default** weights and their generated outputs use a separate
 [Modified OpenRAIL-M license](licenses/INDRA-MODEL-LICENSE) with commercial,
 competition, and redistribution restrictions. Review it before downloading or
 hosting weights.
@@ -42,11 +42,35 @@ Your static directory will contain:
 public/
   indra/       # Browser modules, workers, type declarations, and licenses
   runtime/     # Pyodide, NumPy, OpenCV, PDFium, ONNX Runtime, and Python sources
-  models/      # Pinned model weights, metadata, manifest, and model license
+  models/      # Default weights, metadata, manifest, and model license
+    tiny/      # Tiny weights, metadata, manifest, and Apache-2.0 license
 ```
 
 When upgrading the npm package, rerun the asset command and copy the new `dist/`
 files so the browser modules and prepared runtime stay in sync.
+
+### Using Indra Tiny
+
+For printed Latin text, Tiny supports page orientation, deskewing, layout,
+reading order and tables. Its six ONNX files total **975 KB**. Choose the
+default models for handwriting, other scripts or math recognition.
+
+The asset command prepares both sets by default. To download only Tiny, use
+a fresh output directory and run:
+
+```bash
+npx indra-ocr-assets --variant tiny --out-dir public
+```
+
+Select the same variant in your application:
+
+```js
+const indra = await createIndra({ variant: 'tiny' });
+```
+
+Each instance loads only the selected set. The shared WASM runtime is still
+required. Use `--variant default` for the default set alone. The asset command
+leaves any previously prepared models in place.
 
 ### Run the repository demo
 
@@ -83,7 +107,6 @@ demo serves the browser modules at `/dist/` instead.
 
   const indra = await createIndra({
     runtimeURL: '/runtime/',
-    modelURL: '/models/',
     backend: 'auto',
     mode: 'auto',
     onProgress: message => { output.textContent = message; },
@@ -122,6 +145,7 @@ conversions; `dispose()` cancels pending work and releases the workers.
 
 `createIndra` options:
 
+- `variant: 'default' | 'tiny'` (default: `default`). See [Using Indra Tiny](#using-indra-tiny).
 - `backend: 'auto' | 'webgpu' | 'wasm'` (default: `auto`):
   - `auto`: WebGPU for non-math models, CPU/WASM for math. A GPU initialization
     or execution failure retries that model on WASM for this and subsequent calls.
@@ -136,10 +160,13 @@ conversions; `dispose()` cancels pending work and releases the workers.
 - `pdfOrder` is deprecated and ignored. Indra 1.1 determines reading order from
   layout, with geometric ordering for vertical writing, instead of preserving
   PDF content order.
-- `math: true` enables the classifier and LaTeX recognition; default: `false`.
+- `math: true` enables the classifier and LaTeX recognition for the default
+  models. Math is off by default. Tiny rejects `math: true` during initialization.
+- `words: true` includes word bounding boxes on each line for either model set.
 - `runtimeURL`, `modelURL`: relative or absolute static asset directories;
-  defaults: `/runtime/` and `/models/`. Set these explicitly for apps hosted under
-  a subpath.
+  defaults: `/runtime/` and either `/models/` or `/models/tiny/`. A custom
+  `modelURL` points directly to the directory containing the selected variant's
+  `manifest.json`, for example `/my-app/models/tiny/` for Tiny.
 - `onProgress(message)` and `onLog(message, stream)`.
 - `responseBytes`: limit on total tensor bytes per ONNX response; default: 64 MiB.
 - `inferenceTimeoutMs`: timeout per inference; default: 120,000 ms.
@@ -164,7 +191,7 @@ on WASM. Verified model bytes stay in the inference worker for CPU recovery
 without another download. Apply HTTP caching to versioned assets; the library
 has no custom persistent cache.
 
-Models occupy about 96 MB, or 76 MB without math; math models load only when
+The default models occupy about 114 MB, or 89 MB without math. Math models load only when
 `math` is enabled. The 1.0.0 runtime occupied about 116 MB uncompressed; runtime
 size varies with dependency versions. This port reuses Python algorithms and
 synchronous helpers, with asynchronous browser adaptations in `python/web_*.py`.
@@ -275,7 +302,7 @@ other hardware or a decoder that keeps state on the GPU could change the tradeof
 
 ## Parity verification
 
-The **80 original tests** are copied without modifications into
+The upstream tests are copied without modifications into
 [vendor/indra/tests](vendor/indra/tests). `npm test` checks their hashes and those
 of the upstream code, as well as tensor transport, including 64-bit integers,
 scalars, response size limits, inference errors, and timeouts. It also tests
@@ -283,8 +310,9 @@ automatic SemVer decisions and release guards using temporary Git repositories.
 
 The test button runs `pytest` **inside the production WASM worker**:
 
-- 79 original tests pass in WASM.
-- 1 original test is skipped by its existing `importorskip`: it uses pikepdf to
+- 268 upstream tests pass in WASM. Two optional native extension modules are
+  skipped, and one subprocess-only test is deselected on Emscripten.
+- One more upstream test is skipped by its existing `importorskip`. It uses pikepdf to
   *create* an encrypted PDF. Its behavior is also checked using a real encrypted
   PDF generated natively, with missing, incorrect, and correct passwords.
 - 5 additional tests check passwords and PDFium character geometry against native
@@ -300,6 +328,10 @@ digital PDFs, forced OCR, hybrid documents, HTML tables, encrypted PDFs, rotatio
 skew, cropping, invisible text, page limits, model-based reading order, and LaTeX
 formulas. The generator verifies that the CJK, right-to-left, and world recognizers
 and all four math models execute, including the decoder with cached state.
+
+[golden-tiny.json](tests/fixtures/golden-tiny.json) adds three native Tiny
+cases with word boxes: an upright scan, a rotated scan and a PDF table.
+Together they exercise all six Tiny models.
 
 Text, Markdown/HTML, labels, order, source, and notes are compared exactly.
 Bounding boxes allow a difference of 0.11 pixels and confidence scores allow

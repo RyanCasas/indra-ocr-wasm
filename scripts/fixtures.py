@@ -126,15 +126,20 @@ for name in ["digital.pdf","rotated.pdf","cropped.pdf","invisible.pdf"]:
             "stats":stats,"invisible":invisible_text_frac(page)}
 (OUT/"pdfium.json").write_text(json.dumps(pdf_golden,ensure_ascii=False,indent=2))
 
-suites=[]
+suites={"default": [], "tiny": []}
 for name,options,files in [
     ("auto",{},["scan.png","chinese.png","arabic.png","hindi.png","dark.png","tilted.png","pages.tiff","digital.pdf","hybrid.pdf","table.pdf","rotated.pdf","cropped.pdf","invisible.pdf","locked.pdf"]),
     ("ocr",{"mode":"ocr"},["scan.png","turned.png","skew.png","digital.pdf"]),
     ("text",{"mode":"text","pdfOrder":False,"imageOcr":False,"furniture":True},["digital.pdf","table.pdf"]),
     ("math",{"math":True},["scan.png","formula.png","digital.pdf"]),
+    ("tiny",{"variant":"tiny","words":True},["scan.png","turned.png","table.pdf"]),
 ]:
     native_options={"math": False, **{{"imageOcr":"image_ocr"}.get(k,k):v for k,v in options.items() if k != "pdfOrder"}}
-    conv=indra_ocr.load(path=ROOT/"public/models",threads=1,**native_options)
+    models=ROOT/"public/models"
+    variant=options.get("variant", "default")
+    if variant=="tiny":
+        models=models/variant
+    conv=indra_ocr.load(path=models,threads=1,**native_options)
     calls={}
     class Traced:
         def __init__(self, session, name): self.session,self.name=session,name
@@ -144,7 +149,10 @@ for name,options,files in [
         def get_inputs(self):return self.session.get_inputs()
         def get_outputs(self):return self.session.get_outputs()
         def get_modelmeta(self):return self.session.get_modelmeta()
-    for attr in ['det','rec','order','orient','script']:
+    attrs=['det','rec','order','orient','script']
+    if variant=="tiny":
+        attrs.extend(['tsr_rel','tsr_split'])
+    for attr in attrs:
         sess=getattr(conv.ocr,attr,None)
         if sess is not None:setattr(conv.ocr,attr,Traced(sess,attr))
     # Keep session identities in the LM registry when adding instrumentation.
@@ -179,7 +187,15 @@ for name,options,files in [
         for group in ['cjk', 'rtl', 'world']:
             assert calls.get('rec_' + group, 0) > 0, calls
     if name=='math':assert calls.get('math_step',0)>0
-    suites.append({"name":name,"options":options,"cases":cases,"nativeModelCalls":calls})
-(OUT/"golden.json").write_text(json.dumps({"versions":{"python":platform.python_version(),"numpy":np.__version__,
-    "opencv":cv2.__version__,"onnxruntime":onnxruntime.__version__,"indra":indra_ocr.__version__},
-    "upstream":(ROOT/"vendor/indra/REVISION").read_text().strip(),"suites":suites},ensure_ascii=False,indent=2))
+    if variant=="tiny":
+        assert set(calls)=={'orient','det','rec','order','tsr_split','tsr_rel'}, calls
+    suites[variant].append({"name":name,"options":options,"cases":cases,"nativeModelCalls":calls})
+for variant, group in suites.items():
+    output = "golden-tiny.json" if variant=="tiny" else "golden.json"
+    reference = {
+        "versions": {"python":platform.python_version(),"numpy":np.__version__,
+                     "opencv":cv2.__version__,"onnxruntime":onnxruntime.__version__,"indra":indra_ocr.__version__},
+        "upstream": (ROOT/"vendor/indra/REVISION").read_text().strip(),
+        "suites": group,
+    }
+    (OUT/output).write_text(json.dumps(reference,ensure_ascii=False,indent=2))
