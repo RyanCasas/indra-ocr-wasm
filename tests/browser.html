@@ -22,7 +22,7 @@ window.testState = { status: 'idle', logs: [] };
 const makeEngine = async options => createIndra({ ...options, onProgress: write, onLog: (s, stream) => {
   write(s); window.testState.logs.push({ stream, message:s });
 }});
-window.runTests = async (options = {}) => {
+window.runTests = async (options = {}, skipTiny = false) => {
   window.testState = { status: 'running', logs: [] };
   try {
     engine?.dispose(); engine = await makeEngine(options);
@@ -41,7 +41,7 @@ window.runTests = async (options = {}) => {
     const golden = await (await fetch('/tests/fixtures/golden.json')).json();
     const tiny = await (await fetch('/tests/fixtures/golden-tiny.json')).json();
     const results = [];
-    for (const suite of [...tiny.suites, ...golden.suites]) {
+    for (const suite of [...(skipTiny ? [] : tiny.suites), ...golden.suites]) {
       engine.dispose(); engine = await makeEngine({...suite.options,...options});
       for (const test of suite.cases) {
         const input = await (await fetch('/tests/fixtures/'+test.file)).arrayBuffer();

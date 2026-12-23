@@ -7,6 +7,15 @@ let inferenceWorker: Worker;
 let inference: InferenceClient;
 let sequence = Promise.resolve();
 
+// A trap in an asynchronous callback can escape handle() without settling
+// the request. Tell the owner to discard this worker and replay the input.
+self.addEventListener('unhandledrejection', event => {
+  if (event.reason instanceof WebAssembly.RuntimeError) {
+    event.preventDefault();
+    self.postMessage({ kind: 'fatal', error: String(event.reason) });
+  }
+});
+
 function progress(message: string) { self.postMessage({ kind: 'progress', message }); }
 async function get(url: string): Promise<Uint8Array<ArrayBuffer>> {
   const res = await fetch(url);
@@ -15,10 +24,21 @@ async function get(url: string): Promise<Uint8Array<ArrayBuffer>> {
 }
 async function init(options: any) {
   const runtimeURL = options.runtimeURL;
+  const binaries = options.fullRuntime ? new URL('full/', runtimeURL).href : runtimeURL;
   progress('Loading Python, NumPy and OpenCV WebAssembly');
-  py = await loadPyodide({ indexURL: new URL('pyodide/', runtimeURL).href,
+  // Pyodide 314 logs streaming instantiation failures without rejecting its
+  // loader promise. Bound startup so a broken module can trigger recovery.
+  const loading = loadPyodide({ indexURL: new URL('pyodide/', binaries).href,
+    lockFileURL: new URL('pyodide/pyodide-lock.json', runtimeURL).href,
+    stdLibURL: new URL('pyodide/python_stdlib.zip', runtimeURL).href,
     stdout: (message: string) => self.postMessage({ kind: 'stdout', message }),
     stderr: (message: string) => self.postMessage({ kind: 'stderr', message }) });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    py = await Promise.race([loading, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Pyodide startup timed out')), 60_000);
+    })]);
+  } finally { clearTimeout(timer); }
   await py.loadPackage(['numpy', 'opencv-python']);
   const manifest = JSON.parse(new TextDecoder().decode(await get(new URL('python/manifest.json', runtimeURL).href)));
   for (const name of manifest.files as string[]) {
@@ -68,7 +88,7 @@ async function init(options: any) {
       if (data.kind === 'ready') resolve(data);
       else reject(new Error(data.error));
     };
-    inferenceWorker.postMessage({ kind: 'init', backend: options.backend, runtimeURL: new URL('ort/', runtimeURL).href,
+    inferenceWorker.postMessage({ kind: 'init', backend: options.backend, runtimeURL: new URL('ort/', binaries).href,
       modelURL: options.modelURL, sha256: modelManifest.sha256, models: files.filter(f => f.endsWith('.onnx')) });
   });
   inference = new InferenceClient(inferenceWorker, options.inferenceTimeoutMs, options.responseBytes, progress);

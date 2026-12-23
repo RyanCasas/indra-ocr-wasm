@@ -1,6 +1,8 @@
 export interface IndraOptions {
   /** Directory produced by npm run assets (default: /runtime/). */
   runtimeURL?: string | URL;
+  /** Use the full Pyodide and ONNX binaries from startup. */
+  fullRuntime?: boolean;
   /** Model set. Tiny supports printed Latin text, layout and tables. */
   variant?: 'default' | 'tiny';
   /** Directory containing this variant's manifest.json (default: /models/ or /models/tiny/). */
@@ -44,19 +46,33 @@ export interface Page {
   timings: Record<string, number>;
 }
 export type Input = Blob | ArrayBuffer | Uint8Array;
+const wasmFailure = /unreachable|WebAssembly\.|RuntimeError|memory access out of bounds|indirect call|function signature mismatch|Aborted\(|ONNX inference timed out/i;
 type Pending = { resolve: (result: any) => void; reject: (reason: Error) => void };
 
 export class Indra {
-  private worker: Worker;
+  private worker!: Worker;
+  private full: boolean;
+  private crashed?: Error;
+  private sequence = Promise.resolve();
+  private initOptions!: object;
   private pending = new Map<number, Pending>();
   private nextId = 1;
   private disposed = false;
   readonly versions: { upstream: string; models: string };
 
-  private constructor(worker: Worker, options: IndraOptions) {
-    this.worker = worker;
+  private constructor(private options: IndraOptions) {
+    this.full = options.fullRuntime ?? false;
     this.versions = { upstream: '', models: '' };
+    this.start();
+  }
+
+  private start() {
+    const options = this.options;
+    const worker = this.worker = new Worker(new URL('./runtime.worker.js', import.meta.url), { type: 'module' });
+    this.crashed = undefined;
     worker.onmessage = ({ data }) => {
+      if (worker !== this.worker || this.disposed) return;
+      if (data.kind === 'fatal') { crash(new Error(data.error)); return; }
       if (data.kind === 'progress') { options.onProgress?.(data.message); return; }
       if (data.kind === 'stdout' || data.kind === 'stderr') { options.onLog?.(data.message, data.kind); return; }
       const request = this.pending.get(data.id);
@@ -65,8 +81,32 @@ export class Indra {
       if (data.kind === 'error') request.reject(new Error(data.error));
       else request.resolve(data.result);
     };
-    worker.onerror = e => { this.fail(new Error(e.message || 'Indra worker failed')); this.dispose(); };
-    worker.onmessageerror = () => { this.fail(new Error('Indra worker message could not be decoded')); this.dispose(); };
+    const crash = (error: Error) => {
+      if (worker !== this.worker || this.disposed) return;
+      this.crashed = error;
+      this.fail(error);
+    };
+    worker.onerror = e => {
+      if (!this.full) e.preventDefault();
+      crash(new Error(e.message || 'Indra worker failed'));
+    };
+    worker.onmessageerror = () => crash(new Error('Indra worker message could not be decoded'));
+  }
+
+  private async initialize() {
+    Object.assign(this.versions, await this.request('init', {
+      options: { ...this.initOptions, fullRuntime: this.full },
+    }));
+  }
+
+  private async recover() {
+    if (this.disposed) throw new Error('Indra has been disposed');
+    this.full = true;
+    this.worker.terminate();
+    this.start();
+    this.options.onProgress?.('Retrying with full WebAssembly runtimes');
+    try { await this.initialize(); }
+    catch (error) { this.dispose(); throw error; }
   }
 
   static async create(options: IndraOptions = {}): Promise<Indra> {
@@ -78,18 +118,22 @@ export class Indra {
     if (options.dpi !== undefined && (!Number.isFinite(options.dpi) || options.dpi <= 0)) throw new TypeError('dpi must be positive');
     if (options.responseBytes !== undefined && (!Number.isSafeInteger(options.responseBytes) || options.responseBytes < 1024)) throw new TypeError('responseBytes must be an integer >= 1024');
     if (options.inferenceTimeoutMs !== undefined && (!Number.isFinite(options.inferenceTimeoutMs) || options.inferenceTimeoutMs <= 0)) throw new TypeError('inferenceTimeoutMs must be positive');
-    const worker = new Worker(new URL('./runtime.worker.js', import.meta.url), { type: 'module' });
-    const client = new Indra(worker, options);
     const { onProgress, onLog, runtimeURL, modelURL, ...config } = options;
     const directory = (url: string | URL) => {
       const resolved = new URL(url, globalThis.location.href);
       if (!resolved.pathname.endsWith('/')) resolved.pathname += '/';
       return resolved.href;
     };
+    const client = new Indra(options);
     try {
-      Object.assign(client.versions, await client.request('init', { options: { ...config, variant,
+      client.initOptions = { ...config, variant,
         runtimeURL: directory(runtimeURL ?? '/runtime/'),
-        modelURL: directory(modelURL ?? (variant === 'tiny' ? '/models/tiny/' : '/models/')) } }));
+        modelURL: directory(modelURL ?? (variant === 'tiny' ? '/models/tiny/' : '/models/')) };
+      try { await client.initialize(); }
+      catch (error) {
+        if (client.full) throw error;
+        await client.recover();
+      }
       return client;
     } catch (e) { client.dispose(); throw e; }
   }
@@ -103,10 +147,24 @@ export class Indra {
     // Always copy buffers, so callers retain ownership (including sliced views).
     const bytes = input instanceof Blob ? await input.arrayBuffer()
       : input instanceof Uint8Array ? input.slice().buffer : input.slice(0);
-    return this.request('convert', { bytes, options: {
+    const data = { bytes, options: {
       max_pages: options.maxPages ?? 0, password: options.password ?? null,
       ...(options.rotation !== undefined ? { rotation: options.rotation } : {}),
-    } }, [bytes]);
+    } };
+    // Keep an owned copy until the operation completes. A trap invalidates the
+    // worker, so restart once and replay before sending the next document.
+    const run = this.sequence.then(async () => {
+      try {
+        const pages: Page[] = await this.request('convert', data);
+        if (this.full || !pages.some(page => page.source === 'error' && wasmFailure.test(page.note))) return pages;
+      } catch (error) {
+        if (this.full || this.disposed || (!this.crashed && !wasmFailure.test(String(error)))) throw error;
+      }
+      await this.recover();
+      return this.request('convert', data);
+    });
+    this.sequence = run.then(() => {}, () => {});
+    return run;
   }
 
   /** Files and pages retain input order. One instance serializes conversions. */
@@ -136,12 +194,13 @@ export class Indra {
     for (const request of this.pending.values()) request.reject(error);
     this.pending.clear();
   }
-  private request(kind: string, data: object, transfer: Transferable[] = []): Promise<any> {
+  private request(kind: string, data: object): Promise<any> {
     if (this.disposed) return Promise.reject(new Error('Indra has been disposed'));
+    if (this.crashed) return Promise.reject(this.crashed);
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
-      try { this.worker.postMessage({ id, kind, ...data }, transfer); }
+      try { this.worker.postMessage({ id, kind, ...data }); }
       catch (e) { this.pending.delete(id); reject(e); }
     });
   }

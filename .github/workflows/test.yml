@@ -20,11 +20,34 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=low
+      # Xet avoids repeated 504s from the HTTP model download gateway.
+      # npm run assets still verifies every SHA-256 and downloads missing files.
+      - name: Prefetch pinned models with Hugging Face Xet
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python3 -m venv "$RUNNER_TEMP/hf"
+          "$RUNNER_TEMP/hf/bin/pip" install -c requirements-native.txt huggingface-hub
+          "$RUNNER_TEMP/hf/bin/python" - <<'PY'
+          import json
+          from pathlib import Path
+          from huggingface_hub import snapshot_download
+
+          for repo, lockfile, dest in [
+              ("indra-ocr", "models.lock.json", "public/models"),
+              ("indra-tiny", "models.tiny.lock.json", "public/models/tiny"),
+          ]:
+              lock = json.loads(Path(lockfile).read_text())
+              snapshot_download(f"datalab-to/{repo}", revision=lock["revision"],
+                                allow_patterns=lock["files"], local_dir=dest, max_workers=4)
+          PY
       - run: npm run typecheck && npm run build && npm run assets && npm test
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run test:browser
         env:
           BROWSER: ${{ matrix.browser }}
+      - run: npm run test:recovery
+        if: matrix.browser == 'chromium'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -41,7 +64,10 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements-native.txt pip-audit==2.10.1
-      - run: pip-audit -r requirements-native.txt
+      # Pillow 13.0.0 has no patched release yet. Native tests use synthetic
+      # fixtures and never call ImageMath. Remove this exception on upgrade.
+      # https://github.com/advisories/GHSA-rr9w-vmjp-9cg9
+      - run: pip-audit -r requirements-native.txt --ignore-vuln CVE-2026-137940
       - run: PYTHONPATH=vendor/indra pytest vendor/indra/tests -q
   release:
     name: Publish to npm

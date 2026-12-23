@@ -12,6 +12,9 @@
   "files": [
     "dist",
     "scripts/assets.mjs",
+    "scripts/download.mjs",
+    "scripts/shake-runtime.mjs",
+    "assets/profiles.json",
     "models.lock.json",
     "models.tiny.lock.json",
     "python/**/*.py",
@@ -19,6 +22,7 @@
     "vendor/indra/REVISION",
     "vendor/indra/LICENSE",
     "assets/icon.svg",
+    "assets/pdfium.wasm",
     "CHANGELOG.md",
     "NOTICE",
     "THIRD_PARTY_NOTICES.md",
@@ -35,25 +39,30 @@
     "build": "node scripts/build.mjs && tsc --emitDeclarationOnly",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "preassets": "node scripts/shake-pdfium.mjs",
     "assets": "node scripts/assets.mjs",
     "fixtures": "python3 scripts/fixtures.py",
     "test:browser": "node scripts/browser-tests.mjs",
+    "profile:wasm": "node scripts/refresh-profiles.mjs",
+    "test:recovery": "node scripts/test-recovery.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "release": "node scripts/release.mjs",
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@embedpdf/pdfium": "2.15.1",
     "onnxruntime-web": "1.31.1",
-    "pyodide": "314.0.8"
+    "pyodide": "314.0.8",
+    "wasmshake": "0.10.0"
   },
   "devDependencies": {
+    "@embedpdf/pdfium": "2.15.1",
     "conventional-changelog-conventionalcommits": "10.4.1",
     "conventional-recommended-bump": "12.1.1",
     "esbuild": "0.28.2",
     "playwright": "1.65.1",
     "semver": "7.8.6",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "wasmparser": "5.12.0"
   },
   "author": "Ryan Casas",
   "keywords": [

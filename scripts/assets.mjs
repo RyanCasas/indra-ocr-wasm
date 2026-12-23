@@ -3,6 +3,8 @@ import { mkdir, cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { download } from './download.mjs';
+import { shakeRuntime } from './shake-runtime.mjs';
 import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({ options: {
@@ -40,7 +42,6 @@ async function packageDirectory(name) {
   }
 }
 const pyodide = await packageDirectory('pyodide');
-const pdfium = await packageDirectory('@embedpdf/pdfium');
 const ort = await packageDirectory('onnxruntime-web');
 await mkdir(`${runtime}/pyodide`, { recursive: true });
 for (const name of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) {
@@ -55,30 +56,32 @@ function add(name) {
   for (const dep of lock.packages[name].depends) add(dep);
 }
 ['numpy', 'opencv-python', 'pillow', 'pytest'].forEach(add);
-async function download(url, dest, sha256) {
-  if (!/^[a-f0-9]{64}$/.test(sha256 ?? '')) throw new Error(`Missing SHA-256 for ${dest}`);
-  try {
-    const existing = await readFile(dest);
-    if (createHash('sha256').update(existing).digest('hex') === sha256) return;
-  } catch { /* first download */ }
-  console.log(`Downloading ${dest}`);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  if (createHash('sha256').update(bytes).digest('hex') !== sha256) throw new Error(`Checksum mismatch: ${dest}`);
-  await writeFile(dest, bytes);
-}
 for (const name of needed) {
   const pkg = lock.packages[name];
   await download(`https://cdn.jsdelivr.net/pyodide/v${pyodideVersion}/full/${pkg.file_name}`,
     `${runtime}/pyodide/${pkg.file_name}`, pkg.sha256);
 }
-await cp(join(pdfium, 'dist/pdfium.wasm'), `${runtime}/pdfium.wasm`);
+await cp(join(root, 'assets/pdfium.wasm'), `${runtime}/pdfium.wasm`);
 await mkdir(`${runtime}/ort`, { recursive: true });
 for (const name of await readdir(join(ort, 'dist'))) {
   if (name.startsWith('ort-wasm-simd-threaded') && /\.(wasm|mjs)$/.test(name)) {
     await cp(join(ort, 'dist', name), `${runtime}/ort/${name}`);
   }
+}
+// Keep unmodified modules and their loaders available for a fresh worker on a profile miss.
+const profiles = JSON.parse(await readFile(join(root, 'assets/profiles.json'), 'utf8'));
+for (const [dir, name] of [['pyodide', 'pyodide.asm'], ['ort', 'ort-wasm-simd-threaded.asyncify']]) {
+  const filename = name + '.wasm';
+  const original = join(runtime, dir, filename);
+  await mkdir(join(runtime, 'full', dir), {recursive:true});
+  for (const ext of ['wasm','mjs']) {
+    await cp(join(runtime, dir, name + '.' + ext), join(runtime, 'full', dir, name + '.' + ext));
+  }
+  const bytes = await readFile(original);
+  const trace = profiles[filename];
+  if (trace?.sha256 === createHash('sha256').update(bytes).digest('hex')) {
+    await writeFile(original, shakeRuntime(filename,bytes,trace));
+  } else console.warn('Using unmodified runtime until profiles are refreshed for ' + filename);
 }
 const sources = [];
 async function copyPython(from, to) {
@@ -98,8 +101,8 @@ await writeFile(`${runtime}/python/manifest.json`, JSON.stringify({
   upstream: (await readFile(join(root, 'vendor/indra/REVISION'), 'utf8')).trim(), files: sources,
 }, null, 2));
 await cp(join(root, 'vendor/indra/LICENSE'), `${runtime}/python/INDRA-LICENSE`);
-await cp(join(pdfium, 'LICENSE.pdfium'), `${runtime}/PDFIUM-LICENSE`);
-await cp(join(pdfium, 'LICENSE'), `${runtime}/EMBEDPDF-LICENSE`);
+await cp(join(root, 'dist/licenses/PDFIUM-LICENSE'), `${runtime}/PDFIUM-LICENSE`);
+await cp(join(root, 'dist/licenses/EMBEDPDF-LICENSE'), `${runtime}/EMBEDPDF-LICENSE`);
 for (const [variant, repo, lockFile, directory] of [
   ['default', 'indra-ocr', 'models.lock.json', models],
   ['tiny', 'indra-tiny', 'models.tiny.lock.json', join(models, 'tiny')],

@@ -46,6 +46,14 @@ public/
     tiny/      # Tiny weights, metadata, manifest, and Apache-2.0 license
 ```
 
+The npm package includes a [WasmShake](https://wasmshake.sudokw.com/) build of
+PDFium. `npm run assets` and `npm run build` regenerate it from the PDFium API
+names referenced in the TypeScript and Python adapters and upstream tests.
+Keep those names literal when adding calls. The asset command also optimizes
+Pyodide and ONNX Runtime by default. Keep the entire runtime directory, including
+`runtime/full/` for automatic recovery. See
+[Profile-guided WASM builds](#profile-guided-wasm-builds).
+
 When upgrading the npm package, rerun the asset command and copy the new `dist/`
 files so the browser modules and prepared runtime stay in sync.
 
@@ -145,6 +153,8 @@ conversions; `dispose()` cancels pending work and releases the workers.
 
 `createIndra` options:
 
+- `fullRuntime: true` starts with the original Pyodide and ONNX binaries.
+  The default is `false`. This is independent of model and backend selection.
 - `variant: 'default' | 'tiny'` (default: `default`). See [Using Indra Tiny](#using-indra-tiny).
 - `backend: 'auto' | 'webgpu' | 'wasm'` (default: `auto`):
   - `auto`: WebGPU for non-math models, CPU/WASM for math. A GPU initialization
@@ -299,6 +309,53 @@ documents and does not attribute latency to individual transfers or kernels.
 
 The formula result supports CPU math as the automatic default on this device;
 other hardware or a decoder that keeps state on the GPU could change the tradeoff.
+
+## Profile-guided WASM builds
+
+The asset command uses the recorded function profiles in `assets/profiles.json`
+to reduce Pyodide and ONNX Runtime Asyncify locally. It checks each original
+binary's SHA-256 before applying its profile. A version mismatch leaves that
+binary intact. The browser requests the full binaries on recovery or
+when `fullRuntime: true` is set. Both versions occupy space on the server.
+
+With the pinned versions and checked-in profile, the two uncompressed modules
+total 19.11 MB, down from 38.35 MB. The profile includes WASM, automatic mode
+and WebGPU on Chromium with SwiftShader. That adapter lacks `shader-f16`,
+so Tiny used CPU fallback in automatic mode. Hardware GPU drivers can exercise
+additional code paths.
+
+If the optimized worker fails to initialize, crashes or reports a WASM trap
+during conversion, the engine starts a fresh worker with both full binaries
+and retries once. Pyodide startup has a 60-second timeout to catch failed
+instantiations that leave the loader pending. Recovery preserves the model,
+backend, conversion options and document order. The instance then keeps using the full binaries. This
+requires retaining a copy of the input until conversion finishes. A profile
+cannot cover every possible input. Recovery handles detected failures and
+cannot detect silent differences in output.
+
+### Refreshing profiles
+
+Maintainers can regenerate profiles from a checkout with both model sets,
+Playwright Chromium and a WebGPU adapter. Use `BROWSER_ARGS` to supply any
+Chromium flags needed by the host. The following example uses Vulkan on Linux.
+
+```bash
+npm run build
+npm run assets
+BROWSER_ARGS='["--enable-unsafe-webgpu","--use-angle=vulkan","--enable-features=Vulkan","--disable-vulkan-surface"]' npm run profile:wasm
+npm run assets
+npm run test:recovery
+```
+
+The command traces the original modules with WASM, automatic selection and
+forced WebGPU, then tests their union on each backend. It checks GPU dispatch,
+imports, exports, dynamic linking metadata and output parity. It preserves
+Pyodide finalizers that can run after a worker replies and follows direct
+calls from the observed Python functions. A request for full
+binaries during verification fails the run. Tiny requires `shader-f16` for
+forced WebGPU. On adapters without this feature the profiling suite runs Tiny
+only with WASM and automatic selection. Use an adapter with `shader-f16` to
+include that path. Re-run profiling after changing models or runtimes.
 
 ## Parity verification
 

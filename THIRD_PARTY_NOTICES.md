@@ -42,6 +42,10 @@ this model set. The Tiny reference outputs are in `tests/fixtures/golden-tiny.js
 
 ## Browser runtime
 
+The asset command uses recorded profiles to modify the Pyodide and ONNX Runtime
+Web binaries using WasmShake. The transformation is in
+`scripts/shake-runtime.mjs`. Unmodified fallback binaries are in `runtime/full/`.
+
 - [Pyodide 314.0.8](https://github.com/pyodide/pyodide/tree/f37a18559ae11c5f371beb1c9462a13a663fc461):
   [MPL-2.0](licenses/PYODIDE-LICENSE). Its unmodified source is available at the
   linked revision. The Python, NumPy, OpenCV, Pillow, and pytest distributions
@@ -50,7 +54,8 @@ this model set. The Tiny reference outputs are in `tests/fixtures/golden-tiny.js
   [MIT](licenses/ONNXRUNTIME-LICENSE), Copyright Microsoft Corporation. The
   [upstream third-party notices](licenses/ONNXRUNTIME-NOTICES) are also included.
 - [EmbedPDF PDFium 2.15.1](https://www.npmjs.com/package/@embedpdf/pdfium):
-  the wrapper's MIT license and PDFium's bundled notices are retained from the
+  WasmShake removes unused exports and unreachable code from the distributed
+  PDFium binary. The wrapper's MIT license and PDFium's bundled notices are retained from the
   installed package as `EMBEDPDF-LICENSE` and `PDFIUM-LICENSE` in prepared runtime
   and distribution directories. These files include the upstream package's
   additional Apache-2.0 text.
