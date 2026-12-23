@@ -1,3 +1,4 @@
+import { preparePdfium } from './shake-pdfium.mjs';
 import { build } from 'esbuild';
 import { cp, mkdir } from 'node:fs/promises';
 await build({ entryPoints: ['src/index.ts', 'src/runtime.worker.ts', 'src/inference.worker.ts'],
@@ -12,5 +13,4 @@ for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']) {
 await cp('licenses', 'dist/licenses', { recursive: true });
 await mkdir('dist/vendor/indra', { recursive: true });
 await cp('vendor/indra/LICENSE', 'dist/vendor/indra/LICENSE');
-await cp('node_modules/@embedpdf/pdfium/LICENSE', 'dist/licenses/EMBEDPDF-LICENSE');
-await cp('node_modules/@embedpdf/pdfium/LICENSE.pdfium', 'dist/licenses/PDFIUM-LICENSE');
+await preparePdfium();

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+assets/pdfium.wasm
 public/runtime/
 public/models/
 .venv/
