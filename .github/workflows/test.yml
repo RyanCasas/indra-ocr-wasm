@@ -43,7 +43,10 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements-native.txt pip-audit==2.10.1
-      - run: pip-audit -r requirements-native.txt
+      # Pillow 13.0.0 has no patched release yet. Native tests use synthetic
+      # fixtures and never call ImageMath. Remove this exception on upgrade.
+      # https://github.com/advisories/GHSA-rr9w-vmjp-9cg9
+      - run: pip-audit -r requirements-native.txt --ignore-vuln CVE-2026-137940
       - run: PYTHONPATH=vendor/indra pytest vendor/indra/tests -q
   release:
     name: Publish to npm

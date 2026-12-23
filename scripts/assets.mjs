@@ -3,6 +3,7 @@ import { mkdir, cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { download } from './download.mjs';
 import { shakeRuntime } from './shake-runtime.mjs';
 import { parseArgs } from 'node:util';
 
@@ -55,19 +56,6 @@ function add(name) {
   for (const dep of lock.packages[name].depends) add(dep);
 }
 ['numpy', 'opencv-python', 'pillow', 'pytest'].forEach(add);
-async function download(url, dest, sha256) {
-  if (!/^[a-f0-9]{64}$/.test(sha256 ?? '')) throw new Error(`Missing SHA-256 for ${dest}`);
-  try {
-    const existing = await readFile(dest);
-    if (createHash('sha256').update(existing).digest('hex') === sha256) return;
-  } catch { /* first download */ }
-  console.log(`Downloading ${dest}`);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  if (createHash('sha256').update(bytes).digest('hex') !== sha256) throw new Error(`Checksum mismatch: ${dest}`);
-  await writeFile(dest, bytes);
-}
 for (const name of needed) {
   const pkg = lock.packages[name];
   await download(`https://cdn.jsdelivr.net/pyodide/v${pyodideVersion}/full/${pkg.file_name}`,

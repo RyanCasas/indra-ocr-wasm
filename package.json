@@ -12,6 +12,7 @@
   "files": [
     "dist",
     "scripts/assets.mjs",
+    "scripts/download.mjs",
     "scripts/shake-runtime.mjs",
     "assets/profiles.json",
     "models.lock.json",
